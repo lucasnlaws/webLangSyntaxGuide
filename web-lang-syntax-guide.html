@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web言語 書き方比較ガイド</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#1a1f29;--sub:#5b6577;--bd:#d7deea;--ac:#1f4e8c;--acbg:#e6eef9;--code:#eef1f6;--ok:#1b6e3c;--warn:#a15c00}
+@media(prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--tx:#e8ecf3;--sub:#9aa5b8;--bd:#2d3645;--ac:#7fb0ee;--acbg:#22324a;--code:#262e3b;--ok:#6fcf97;--warn:#f2b36b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Hiragino Sans","Meiryo UI","Noto Sans JP",sans-serif;padding:0 12px 40px}
+header{max-width:1000px;margin:0 auto;padding:14px 0 6px;position:relative}
+header h1{padding-right:76px}
+.infob{position:absolute;top:12px;right:0;display:flex;align-items:center;gap:4px;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.notice{margin:0 0 4px;font-size:12px;line-height:1.55;color:var(--tx)}
+.mbox h4{margin:16px 0 4px;font-size:14px;color:var(--ac)}
+.mbox ul{margin:4px 0;padding-left:20px;font-size:13.5px;line-height:1.6}
+.mbox li{margin:3px 0}
+.mbox .credit{white-space:pre-wrap;margin-top:16px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:13px;text-align:center}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--sub);font-size:12px;margin:0}
+.top{display:flex;gap:8px;align-items:stretch}.top .sbox{flex:1;min-width:0}
+.ft{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.ft.act{border-color:var(--ac);color:var(--ac)}
+.fb{background:var(--ac);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+@media(prefers-color-scheme:dark){.fb{color:#0b1220}}
+.car{font-size:11px}
+.active{font-size:12px;color:var(--ac);margin:6px 2px 0}
+.panel{margin-top:8px;max-height:min(62vh,520px);overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+.grp{padding:6px 0;border-bottom:1px dashed var(--bd)}.grp:last-of-type{border-bottom:0}
+.grp .lab{display:flex;justify-content:space-between;align-items:center;margin:0 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
+.grp .chips{margin-top:4px}
+.presets{display:flex;gap:6px}
+.mini{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.mini.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(prefers-color-scheme:dark){.mini.pri{color:#0b1220}}
+.pfoot{display:flex;justify-content:space-between;gap:8px;padding-top:8px}
+[hidden]{display:none!important}
+.ib{width:42px;flex:none;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:17px;cursor:pointer;padding:0}
+.hr{display:flex;align-items:center;gap:8px}
+.tt{min-width:0}
+.tag.mine{color:var(--ac);margin-left:6px}
+.star{border:0;background:none;font-size:21px;line-height:1;color:var(--sub);cursor:pointer;padding:0 2px}
+.star.on{color:#e0a100}
+.cfoot{display:flex;flex-wrap:wrap;gap:16px;padding:6px 12px;border-top:1px solid var(--bd)}
+.lnk{border:0;background:none;color:var(--ac);font:inherit;font-size:12.5px;padding:3px 0;cursor:pointer}
+.memo{padding:0 12px 10px}
+.memo textarea{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);resize:vertical}
+.warn{max-width:1000px;margin:6px auto 0;padding:6px 10px;border:1px solid var(--warn);border-radius:8px;color:var(--warn);font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.mbox{background:var(--card);color:var(--tx);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px 20px}
+@media(min-width:700px){.modal{align-items:center}.mbox{border-radius:16px}}
+.mbox h3{margin:0 0 8px;font-size:16px}
+.mbox label{display:block;font-size:12px;color:var(--sub);margin:8px 0 0}
+.mbox input[type=text],.mbox input:not([type]),.mbox textarea,.mbox select{display:block;width:100%;margin-top:3px;font:inherit;font-size:16px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.mbox textarea{resize:vertical}
+.lab2{font-size:12px;font-weight:600;color:var(--sub);margin:12px 0 4px}
+.frow{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px}
+.frow textarea{margin-top:6px}
+.fr1{display:flex;gap:8px;align-items:center}.fr1 select{margin:0;flex:1}
+.fc{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:14px!important}
+.mfoot,.mrow{display:flex;gap:8px;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.mrow{justify-content:flex-start}
+.mini.danger{color:var(--warn);border-color:var(--warn)}
+.merr{font-size:12.5px;color:var(--warn);min-height:1em;margin-top:6px}
+.merr.ok{color:var(--ok)}
+.ms{font-size:13px;margin:4px 0}.ms.warnc{color:var(--warn)}
+.bar{position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0;max-width:1000px;margin:0 auto;border-bottom:1px solid var(--bd)}
+.sbox{position:relative}.sbox #q{padding-right:44px}#q::-webkit-search-cancel-button{-webkit-appearance:none}
+#qc{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:var(--bd);color:var(--tx);font-size:19px;line-height:1;cursor:pointer;padding:0}
+#q{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(prefers-color-scheme:dark){.chip.on{color:#0b1220}}
+.lab{font-size:11px;color:var(--sub);margin:8px 0 0}
+main{max-width:1000px;margin:10px auto}
+.cntrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.synl{font-size:12px;color:var(--sub);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:4px}.synl input{width:16px;height:16px;margin:0}
+.synhint{font-size:12px;color:var(--ac);background:var(--acbg);border-radius:8px;padding:5px 10px;margin:0 0 8px;line-height:1.5}
+.tag.syn{color:var(--warn)}
+.cnt{font-size:12px;color:var(--sub);margin:4px 2px 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.card h2{font-size:15px;margin:0;padding:9px 12px;background:var(--acbg);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:10.5px;color:var(--sub);font-weight:400;white-space:nowrap}
+.tag.v{color:var(--ok)}.tag.n{color:var(--warn)}
+.row{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:6px 12px;border-top:1px solid var(--bd);font-size:14px}
+.row b{color:var(--ac);font-size:12.5px;padding-top:1px}.row i{font-style:normal;color:var(--warn);font-size:10px}
+pre.ex{margin:4px 0 0;padding:6px 8px;background:var(--code);border-radius:6px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--sub);margin-top:14px}
+.note h3{margin:0 0 4px;font-size:14px;color:var(--tx)}
+.note li{margin:2px 0}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+<button id="infob" class="infob" type="button" aria-label="使用方法と免責事項（info）" title="使用方法・免責事項">ⓘ info</button>
+<h1>Web言語 書き方比較ガイド</h1>
+<p class="notice">ご使用にあたっては、右上のinfoボタンから使用方法と免責事項をご確認ください。Made by LUCAS&amp;LAWS　K4S4G1</p>
+<p class="sub">HTML / CSS / JavaScript(TypeScript) / JSON / PHP / SQL / Python / Ruby / Java / Go / YAML / Markdown / Shell ・ 2026-11-28 時点 ・ オフライン対応（このファイル1つで動作）</p>
+</header>
+<div class="bar">
+<div class="top">
+<div class="sbox"><input id="q" type="search" placeholder="検索（例：コメント、引用符、NULL）" autocomplete="off"><button id="qc" type="button" aria-label="検索をクリア" hidden>×</button></div>
+<button id="ft" class="ft" type="button" aria-expanded="false" aria-controls="panel"><span>絞り込み</span><span id="fb" class="fb" hidden></span><span id="car" class="car">▾</span></button>
+<button id="addb" class="ib" type="button" aria-label="項目を追加" title="項目を追加">＋</button>
+<button id="datab" class="ib" type="button" aria-label="保存・読み込み" title="保存・読み込み">💾</button>
+</div>
+<div id="active" class="active" hidden></div>
+<div id="panel" class="panel" hidden>
+<div class="grp"><div class="lab"><span>言語</span><span class="presets"><button type="button" class="mini" data-p="all">すべて解除</button><button type="button" class="mini" data-p="front">フロント系</button><button type="button" class="mini" data-p="server">サーバー系</button><button type="button" class="mini" data-p="config">設定・記法</button></span></div><div class="chips" id="langs"></div></div>
+<div class="grp"><div class="lab"><span>カテゴリ</span></div><div class="chips" id="cats"></div></div>
+<div class="grp"><div class="lab"><span>マイデータ</span></div><div class="chips" id="my"></div></div>
+<div class="grp"><div class="lab"><span>記号で探す（タップで検索）</span></div><div class="chips" id="syms"></div></div>
+<div class="pfoot"><button type="button" class="mini" id="reset">絞り込みをリセット</button><button type="button" class="mini pri" id="close">閉じる</button></div>
+</div>
+</div>
+<div id="warn" class="warn" hidden>この環境ではブラウザへの自動保存ができません。メモやお気に入りを残すには、右上の 💾 からファイルに保存してください。</div>
+<main>
+<div class="cntrow"><span class="cnt" id="cnt"></span><label class="synl"><input type="checkbox" id="syn" checked> 類義語も検索</label></div>
+<div id="synhint" class="synhint" hidden></div>
+<div id="list"></div>
+<div class="note">
+<h3>表示について</h3>
+<ul>
+<li>★（お気に入り）・📝（メモ）・＋（自作項目）の内容は、このファイルを開いているブラウザに自動保存されます。ブラウザのデータを消去すると失われるため、💾 から定期的にファイルへ保存（バックアップ）してください。端末を変えるときも 💾 の「読み込み」で引き継げます。</li>
+<li>言語名の横に <i style="font-style:normal;color:var(--warn)">◇</i> が付いた説明は「一般的な仕様」です。広く知られた書き方ですが、一次資料では個別に確認していません。◇のないものは、WHATWG / W3C / MDN / web.dev / RFC 8259 / PHPマニュアル・PHPUnit / Python・pytest・Ruby・Java(JLS)・Go公式 / PostgreSQL・MySQL公式 / TypeScript公式ハンドブック / YAML 1.2仕様 / CommonMark / GNU Bash マニュアル / Jest などで確認済みです。重要な場面では公式資料でもご確認ください。</li>
+<li>検索すると、語がそのままの形で見出しや本文に含まれる「完全一致」の項目が上に並びます（例：<code>==</code> で検索したとき <code>===</code> の一部は完全一致扱いにしません）。</li>
+<li>コード例は動作の違いが分かる最小限のものです（実行前提の完全なコードではありません）。</li>
+<li>SQLは製品（MySQL・PostgreSQLなど）や設定で挙動が変わる箇所があります。TypeScriptはJavaScriptと同じ規則が基本です。</li>
+<li>これは構文の「書き方」の比較です。インデント幅などのコーディング規約は含みません。</li>
+</ul>
+</div>
+</main>
+<div id="modal" class="modal" hidden><div class="mbox" id="mbox"></div></div>
+<script>
+const L=[["H","HTML"],["C","CSS"],["J","JS/TS"],["O","JSON"],["P","PHP"],["S","SQL"],["Y","Python"],["R","Ruby"],["V","Java"],["G","Go"],["L","YAML"],["M","Markdown"],["B","Shell"]];
+const BASECATS=["基本ルール","文字列","値と比較","構文","データ操作","ブラウザ操作","HTML/CSS","SQL","TypeScript","ログ・テスト","YAML","Markdown","シェル"];
+// [カテゴリ, 項目名, 未確認(◇)の言語キー, {言語:"説明¦コード"}]  `...`はコード表示、¦以降は例（\nで改行）
+const D=[
+["基本ルール","大文字・小文字の区別","RV",{
+H:"タグ名・属性名は区別しない（ASCII）。`class` `id` の値は区別する¦<DIV CLASS=\"a\"> と <div class=\"a\"> は同じ",
+C:"プロパティ名・キーワードは区別しない。class/idセレクタ、`--変数` は区別する¦COLOR: RED; は有効\n--Main と --main は別物",
+J:"すべて区別する。`if` を `IF` とは書けない¦let a = 1, A = 2; // 別の変数",
+O:"`true` `false` `null` は小文字のみ¦{\"ok\": True}  // NG",
+P:"キーワード・関数名・クラス名は区別しない。`$変数` は区別する¦ECHO $a;  // OK\necho $A;  // $a とは別",
+S:"キーワードは区別しない。テーブル名はMySQLはOS依存、PostgreSQLは引用符なしなら小文字化¦select * from Users;",
+Y:"すべて区別する。`True` `False` `None` は先頭大文字¦a = 1\nA = 2  # 別の変数",
+R:"すべて区別する。大文字で始まる名前は定数として扱われる¦Max = 10  # 定数\nmax = 10  # 変数",
+V:"すべて区別する。クラス名は大文字始まりが慣例¦String s;  // OK\nstring s;  // NG（別の名前）",
+G:"すべて区別する。大文字で始まる名前は他パッケージから参照できる（公開）¦func Foo() {}  // 公開\nfunc foo() {}  // 非公開"}],
+["基本ルール","空白・改行","R",{
+H:"属性とタグ名・属性どうしの間に空白が必須¦<img src=\"a.png\"alt=\"x\">  // NG",
+C:"基本は自由。`calc()` 内の `+` `-` は前後に空白が必須（`*` `/` は不要）¦calc(100% - 10px)  // OK\ncalc(100%-10px)  // NG",
+J:"基本は無視。ただし `let x` のようにトークンの区切りには必要¦letx = 1;  // NG",
+O:"構造文字（`{ } [ ] : ,`）の前後は無視される¦{\"a\":1}  と  { \"a\" : 1 }  は同じ",
+P:"トークン間の空白・改行・インデントは無視",
+S:"自由。トークンの区切りには必要¦SELECT a\nFROM t;",
+Y:"行頭のインデントが文法の一部。タブと空白の混在は `TabError` になる場合がある¦if x:\n    y = 1  # 空白4つが慣例",
+R:"基本は無視。インデントに文法上の意味はない",
+V:"空白・改行は無視される（トークンの区切りには必要）",
+G:"基本は無視。ただし改行はセミコロン自動挿入に影響する"}],
+["基本ルール","文末・区切り","RV",{
+H:"文末記号なし",
+C:"宣言は `;` で区切る¦a { color: red; margin: 0; }",
+J:"`;` は省略できる（自動挿入=ASI）が、付けるのが推奨¦const a = 1;",
+O:"なし。要素は `,` 区切りで、末尾カンマは不可¦{\"a\": 1, \"b\": 2}",
+P:"`;` が必須¦echo \"hi\";",
+S:"`;` で文を終える¦SELECT 1;",
+Y:"改行で文が終わる。`;` は不要¦x = 1",
+R:"改行で文が終わる。`;` は不要¦x = 1",
+V:"`;` が必須¦int x = 1;",
+G:"`;` は省略できる（自動挿入）。そのため `{` は行末に置く¦x := 1\nif x > 0 {\n}"}],
+["基本ルール","ブロックの表し方","HCJOPSYRVG",{
+H:"開始タグと終了タグ¦<p>text</p>",
+C:"`{ }`¦p { color: red; }",
+J:"`{ }`¦if (a) { b(); }",
+O:"`{ }`（オブジェクト）、`[ ]`（配列）",
+P:"`{ }`¦if ($a) { b(); }",
+S:"ブロック記号はなく、句（`WHERE` など）で構成",
+Y:"`:` とインデントで表す¦if a:\n    b()",
+R:"`do ... end` または `{ }`¦if a\n  b\nend",
+V:"`{ }`¦if (a) { b(); }",
+G:"`{ }`（必須）¦if a { b() }"}],
+["基本ルール","コメント","HCSOR",{
+H:"`<!-- コメント -->`¦<!-- memo -->",
+C:"`/* コメント */` のみ（`//` は使えない）¦/* memo */",
+J:"`// 行コメント` と `/* ブロック */`¦// memo\n/* memo */",
+O:"コメントは書けない",
+P:"`//` `#` `/* */` の3種類¦// memo\n# memo",
+S:"`-- 行コメント` と `/* */`¦-- memo",
+Y:"`#` から行末まで。文字列内の `#` はコメントではない¦# memo",
+R:"`#` から行末まで¦# memo",
+V:"`//` と `/* */`¦// memo\n/* memo */",
+G:"`//` と `/* */`（入れ子にはできない）¦// memo"}],
+["基本ルール","ページへの書き込み方","HCJP",{
+H:"`<script>` `<style>` で JS・CSS を埋め込める¦<script>...<\/script>",
+C:"`<style>` 内、または外部の `.css` ファイル¦<style>p{color:red}<\/style>",
+J:"`<script>` 内、または外部の `.js` ファイル",
+P:"`<?php ... ?>` で囲む。HTMLの中に混在できる¦<?php echo 1; ?>"}],
+["文字列","引用符","G",{
+H:"属性値は `\"` `'`、または引用符なし¦<a href=\"x\"> <a href='x'>",
+C:"`\"` `'` のどちらでも可¦content: \"a\"; content: 'a';",
+J:"`'` `\"` `` ` `` が使える¦'a'  \"a\"  `a`",
+O:"`\"` のみ。`'` は不可¦{\"k\": \"v\"}",
+P:"`'` は変数展開なし、`\"` は変数が展開される¦'$a'  → $a という文字\n\"$a\"  → 変数の値",
+S:"文字列は `'`。`\"` は名前の引用（PostgreSQL）¦WHERE name = 'taro'",
+Y:"`'` と `\"` は同じ結果¦'abc' == \"abc\"",
+R:"`'` と `\"` が使える。`\"` のみ `#{}` が展開される¦'#{1+1}'  → #{1+1}\n\"#{1+1}\"  → 2",
+V:"文字列は `\"`。`'` は1文字（char）用¦String s = \"abc\";\nchar c = 'a';",
+G:"文字列は `\"`。`'` は1文字（rune）。`` ` `` は生文字列¦s := \"abc\"\nr := `a\\nb`  // \\n のまま"}],
+["文字列","変数の埋め込み","HCOSJP",{
+J:"バッククォートで `` `${name}` ``¦`Hi ${name}`",
+P:"`\"` と heredoc の中で `$name` や `{$obj->x}`¦\"Hi $name\"",
+Y:"f文字列 `f\"{name}\"`¦f\"Hi {name}\"",
+R:"`\"` の中で `#{...}`¦\"Hi #{name}\"",
+V:"埋め込み構文はなく、`String.format` や `+` を使う¦String.format(\"Hi %s\", name)",
+G:"埋め込み構文はなく、`fmt.Sprintf` を使う¦fmt.Sprintf(\"Hi %s\", name)"}],
+["文字列","複数行の文字列","SG",{
+J:"バッククォート `` ` ``¦`line1\nline2`",
+O:"直接の改行は不可。`\\n` で表す¦{\"t\": \"a\\nb\"}",
+P:"heredoc `<<<EOT`（変数展開あり）、nowdoc `<<<'EOT'`（展開なし）¦<<<EOT\nline1\nline2\nEOT;",
+S:"`'` の中に改行を書ける",
+Y:"三連引用符 `\"\"\"...\"\"\"` または `'''...'''`¦\"\"\"line1\nline2\"\"\"",
+R:"`\"` の中に改行を書ける。heredoc も使える¦<<~TEXT\n  line1\nTEXT",
+V:"テキストブロック `\"\"\"`¦String s = \"\"\"\n    line1\n    line2\"\"\";",
+G:"バッククォートの生文字列は複数行にできる¦s := `line1\nline2`"}],
+["文字列","文字列の連結","JPSVG",{
+J:"`+`¦\"a\" + \"b\"",
+P:"`.`（ドット）¦\"a\" . \"b\"",
+S:"標準SQLは `||`。MySQLでは `CONCAT()` が一般的¦'a' || 'b'",
+Y:"`+`。リテラルどうしの隣接は自動連結されるが、変数には使えない¦'Py' 'thon'  # OK\nprefix + 'thon'",
+R:"`+`。隣り合うリテラルは自動連結される¦\"a\" \"b\"  # => \"ab\"",
+V:"`+`¦\"a\" + \"b\"",
+G:"`+`¦\"a\" + \"b\""}],
+["値と比較","等価比較","G",{
+J:"`===`（厳密）を推奨。`==` は型変換を行う¦2 == \"2\"   // true\n2 === \"2\"  // false",
+P:"`===`（厳密）と `==`（型変換あり）¦$a === $b",
+S:"`=` を1つ¦WHERE id = 1",
+Y:"`==`¦a == b",
+R:"`==`（値の比較）。同一オブジェクトかは `equal?`¦a == b",
+V:"基本型は `==`。文字列などの内容比較は `.equals()`（`==` は同一参照の比較）¦s1.equals(s2)",
+G:"`==`（文字列も値で比較できる）¦a == b"}],
+["値と比較","不等号","RVG",{
+J:"`!==`（厳密）、`!=`¦a !== b",
+P:"`!==`、`!=`、`<>`¦$a !== $b",
+S:"`<>` が標準。`!=` は別名で同じ動作¦WHERE id <> 1",
+Y:"`!=`¦a != b",
+R:"`!=`¦a != b",
+V:"`!=`¦a != b",
+G:"`!=`¦a != b"}],
+["値と比較","NULL・値なし","G",{
+J:"`null` と `undefined` の2種類¦let a = null;",
+O:"`null`（小文字のみ）¦{\"a\": null}",
+P:"`NULL`（大小は区別しない）¦$a = null;",
+S:"`= NULL` は使えない。`IS NULL` / `IS NOT NULL` を使う¦WHERE x IS NULL",
+Y:"`None`¦a = None",
+R:"`nil`。`nil` と `false` だけが偽として扱われる¦a = nil",
+V:"`null`（小文字のみ）¦String s = null;",
+G:"`nil`¦var p *int = nil"}],
+["値と比較","真偽値","VG",{
+J:"`true` `false`",
+O:"`true` `false`（小文字のみ）",
+P:"`true` `false`（大小は区別しない）¦TRUE  true  True",
+S:"`TRUE` `FALSE`（大小は区別しない）",
+Y:"`True` `False`（先頭大文字）¦ok = True",
+R:"`true` `false`（小文字が推奨）¦ok = true",
+V:"`true` `false`¦boolean ok = true;",
+G:"`true` `false`¦ok := true"}],
+["値と比較","論理演算子","JPSYVG",{
+J:"`&&` `||` `!`¦a && !b",
+P:"`&&` `||` `!`、`and` `or` も可¦$a and $b",
+S:"`AND` `OR` `NOT`¦a AND NOT b",
+Y:"`and` `or` `not`¦a and not b",
+R:"`&&` `||` `!`、`and` `or` `not` も可¦a && !b",
+V:"`&&` `||` `!`¦a && !b",
+G:"`&&` `||` `!`¦a && !b"}],
+["値と比較","数値の演算","JPRVG",{
+J:"べき乗は `**`¦2 ** 3  // 8",
+O:"先頭ゼロの数値は不可¦{\"a\": 01}  // NG",
+P:"べき乗は `**`¦2 ** 3",
+Y:"べき乗 `**`。`/` は常に小数、`//` は切り捨て除算、`%` は余り¦17 / 3   # 5.666...\n17 // 3  # 5",
+R:"べき乗は `**`。整数どうしの `/` は切り捨て¦7 / 2  # => 3",
+V:"べき乗演算子はなく `Math.pow()`。整数どうしの `/` は切り捨て¦7 / 2  // 3",
+G:"べき乗演算子はなく `math.Pow()`。整数どうしの `/` は切り捨て¦7 / 2  // 3"}],
+["構文","変数の書き方","CJPYRVG",{
+C:"カスタムプロパティ `--name: 値;`、参照は `var(--name)`¦:root { --c: red; }\np { color: var(--c); }",
+J:"`let` `const`（`var` は旧来）で宣言¦const a = 1;\nlet b = 2;",
+P:"`$name = 値;`（宣言は不要）¦$a = 1;",
+Y:"宣言は不要。未定義の変数を使うと `NameError`¦a = 1",
+R:"宣言は不要。小文字始まりが変数¦a = 1",
+V:"型を書いて宣言する¦int a = 1;\nString s = \"x\";",
+G:"関数内は `:=` で短縮宣言、または `var`¦a := 1\nvar b int = 2"}],
+["構文","条件分岐","JPSG",{
+J:"`if (...) { } else if (...) { } else { }`¦if (a) { } else if (b) { } else { }",
+P:"`if (...) { } elseif (...) { }`（`else if` も可）¦if ($a) { } elseif ($b) { }",
+S:"`CASE WHEN ... THEN ... ELSE ... END`¦CASE WHEN a THEN 1 ELSE 0 END",
+Y:"`if` `elif` `else`（各行末に `:`）¦if a:\n    ...\nelif b:\n    ...",
+R:"`if` `elsif` `else` `end`¦if a\n  ...\nelsif b\n  ...\nend",
+V:"`if (...) { } else if (...) { }`¦if (a) { } else if (b) { }",
+G:"`if cond { } else if cond { }`（条件に `( )` は不要）¦if a { } else if b { }"}],
+["構文","関数の定義","JPYRVG",{
+J:"`function f(a) { }` / アロー関数 `(a) => a`¦function f(a) { return a; }",
+P:"`function f($a) { }`¦function f($a) { return $a; }",
+Y:"`def f(a):`（本体はインデント）¦def f(a):\n    return a",
+R:"`def f(a) ... end`（最後の式が戻り値）¦def f(a)\n  a\nend",
+V:"クラスの中のメソッドとして、型を付けて書く¦int f(int a) { return a; }",
+G:"`func f(a int) int { }`¦func f(a int) int { return a }"}],
+["構文","リスト・配列","HCSJOPYVG",{
+J:"`[1, 2, 3]`¦const a = [1, 2, 3];",
+O:"`[1, 2, 3]`（末尾カンマ不可）",
+P:"`[1, 2, 3]`¦$a = [1, 2, 3];",
+Y:"`[1, 2, 3]`¦a = [1, 2, 3]",
+R:"`[1, 2, 3]`¦a = [1, 2, 3]",
+V:"配列は型付きで `{ }` で初期化¦int[] a = {1, 2, 3};",
+G:"スライスは `[]型{ }`¦a := []int{1, 2, 3}"}],
+["構文","行をまたぐ書き方","SRG",{
+J:"改行は自由。ただし改行位置によりASIで意図しない動作になる場合がある¦return\n  x;  // return; と解釈される",
+Y:"括弧の中は自動で続く。それ以外は行末に `\\` を付ける¦x = (1 +\n     2)",
+S:"自由に改行できる",
+R:"行末が演算子や `,` なら次の行に続く",
+V:"自由に改行できる",
+G:"行末の記号次第で続く。複数行の並びでは最後にも `,` が必要¦a := []int{\n    1,\n    2,\n}"}],
+["構文","名前の慣例（文法ではない）","HCJPSYRVG",{
+H:"小文字が慣例",
+C:"`kebab-case`¦font-size",
+J:"`camelCase`¦userName",
+P:"変数は `$camelCase` または `$snake_case`",
+S:"キーワードは大文字、名前は小文字が慣例",
+Y:"`snake_case`¦user_name",
+R:"`snake_case`、クラスは `CamelCase`¦user_name",
+V:"変数・メソッドは `camelCase`、クラスは `PascalCase`¦userName",
+G:"`camelCase`。先頭が大文字だと公開¦userName"}],
+["値と比較","大小比較（ < > <= >= <=> ）","SRVG",{
+J:"`<` `>` `<=` `>=`。文字列どうしは辞書順で比較される¦3 < 10  // true\n\"3\" < \"10\"  // false（辞書順）",
+P:"`<` `>` `<=` `>=` のほか、`<=>`（宇宙船演算子）が -1 / 0 / 1 を返す¦1 <=> 2  // -1",
+S:"`<` `>` `<=` `>=`。範囲は `BETWEEN a AND b`（両端を含む）¦WHERE n BETWEEN 1 AND 10",
+Y:"`<` `>` `<=` `>=`。連鎖して書ける¦1 < x < 10  # x > 1 and x < 10",
+R:"`<` `>` `<=` `>=`、`<=>` も使える¦1 <=> 2  # => -1",
+V:"数値は `<` `>` など。文字列は `compareTo()`¦a.compareTo(b)",
+G:"`<` `>` `<=` `>=`¦a <= b"}],
+["値と比較","三項演算子（ ? : ）","S",{
+J:"`条件 ? 値1 : 値2`¦n > 0 ? \"正\" : \"負\"",
+P:"`条件 ? 値1 : 値2`。PHP 8 以降、括弧なしの連続使用は不可。`?:` は省略形¦$a ?: \"default\"",
+S:"三項演算子はなく、`CASE WHEN ... THEN ... ELSE ... END`¦CASE WHEN n > 0 THEN 'pos' ELSE 'neg' END",
+Y:"`値1 if 条件 else 値2`（順序が逆）¦\"正\" if n > 0 else \"負\"",
+R:"`条件 ? 値1 : 値2`¦n > 0 ? \"正\" : \"負\"",
+V:"`条件 ? 値1 : 値2`¦n > 0 ? \"正\" : \"負\"",
+G:"三項演算子はない。`if` で書く（言語の設計判断）¦s := \"負\"\nif n > 0 {\n    s = \"正\"\n}"}],
+["値と比較","NULL合体・デフォルト値（ ?? ?. ||= ）","SRVG",{
+J:"`a ?? b` は a が `null` / `undefined` のときだけ b。`a?.b` は安全なプロパティ参照。`||` は 0 や空文字も置き換える¦0 ?? 42  // 0\n0 || 42  // 42\nobj?.name ?? \"none\"",
+P:"`$a ?? $b` は未設定または NULL のとき b。`.` と混ぜるときは括弧が必要¦$k = $_POST['k'] ?? 'default';\n'Mr. ' . ($name ?? 'Anon')",
+S:"`COALESCE(a, b, ...)` は最初の NULL でない値¦COALESCE(nick, name, 'none')",
+Y:"専用の演算子はない。`a or b` は a が偽（0・空文字など）のとき b¦name = user or \"anonymous\"",
+R:"`a || b`、代入は `a ||= b`、安全な呼び出しは `a&.b`¦name ||= \"none\"\nuser&.name",
+V:"専用の演算子はない。`Objects.requireNonNullElse(a, b)` など（Java 9 以降）¦Objects.requireNonNullElse(a, \"none\")",
+G:"専用の演算子はない。`if` で書く（Go 1.22 以降は `cmp.Or` も使える）¦if s == \"\" {\n    s = \"none\"\n}"}],
+["値と比較","型・所属の判定（ in is instanceof ）","JPSRVG",{
+J:"`typeof x`、`x instanceof Foo`、`\"k\" in obj`（キーの有無）¦typeof 1  // \"number\"\n\"a\" in {a: 1}  // true",
+P:"`$x instanceof Foo`、`in_array($x, $arr)`¦$x instanceof Foo",
+S:"`x IN (1, 2, 3)`、`x NOT IN (...)`¦WHERE id IN (1, 2, 3)",
+Y:"`in`（含まれるか）、`is`（同じオブジェクトか。値の比較は `==`）¦2 in [1, 2]\nx is None",
+R:"`x.is_a?(Foo)`、`[1, 2].include?(2)`¦[1, 2].include?(2)",
+V:"`x instanceof Foo`¦x instanceof String",
+G:"型アサーション `v, ok := x.(T)`¦s, ok := x.(string)"}],
+["値と比較","パターン一致（ LIKE % _ ~ =~ ）","JPYVG",{
+S:"`LIKE` で `%`（0文字以上）と `_`（1文字）のワイルドカード。パターンは文字列全体に一致する。PostgreSQLの `~` は正規表現¦name LIKE 'a%'    -- a で始まる\nname LIKE '_b_'   -- 3文字で2文字目が b",
+J:"正規表現は `/パターン/`。`LIKE` はない¦/^a/.test(s)",
+P:"`preg_match('/パターン/', $s)`¦preg_match('/^a/', $s)",
+Y:"`re` モジュールを使う¦re.search(r\"^a\", s)",
+R:"正規表現は `/パターン/`、`=~` で一致判定。`i` フラグで大文字小文字を無視¦s =~ /^a/i",
+V:"`Pattern` と `Matcher`、または `s.matches(\"a.*\")`¦s.matches(\"a.*\")",
+G:"`regexp` パッケージ¦regexp.MustCompile(`^a`).MatchString(s)"}],
+["値と比較","代入と増減（ = += ++ -- ）","JPSYRVG",{
+J:"`=` `+=` `-=` `++` `--` が使える¦i++;\nn += 2;",
+P:"`=` `+=` `++` `--` が使える¦$i++;\n$n += 2;",
+S:"更新は `UPDATE ... SET a = a + 1`（`=` は比較にも使う）¦UPDATE t SET n = n + 1 WHERE id = 1",
+Y:"`+=` は使えるが `++` `--` はない¦n += 1  # n++ は構文エラー",
+R:"`+=` は使えるが `++` `--` はない¦n += 1",
+V:"`=` `+=` `++` `--` が使える¦i++;",
+G:"`+=` `++` `--` が使えるが、`++` は式ではなく文（`a = i++` は不可）¦i++\nn += 2"}],
+["値と比較","余り（ % ）と符号","JPSYRVG",{
+J:"`%` は余り。符号は左辺に従う¦-7 % 3  // -1",
+P:"`%` は整数の余り。符号は左辺に従う¦-7 % 3  // -1",
+S:"`%` または `MOD(a, b)`（製品により異なる）¦MOD(7, 3)",
+Y:"`%` は余り。符号は右辺に従う¦-7 % 3  # 2",
+R:"`%` は余り。符号は右辺に従う¦-7 % 3  # => 2",
+V:"`%` は余り。符号は左辺に従う¦-7 % 3  // -1",
+G:"`%` は余り。符号は左辺に従う¦-7 % 3  // -1"}],
+["値と比較","ビット演算（ & | ^ ~ << >> ）","JPYRVG",{
+J:"`&` `|` `^` `~` `<<` `>>`。`&&` `||` とは別物¦5 & 3  // 1\n5 | 3  // 7",
+P:"`&` `|` `^` `~` `<<` `>>`¦5 & 3",
+Y:"`&` `|` `^` `~` `<<` `>>`¦5 & 3  # 1",
+R:"`&` `|` `^` `~` `<<` `>>`¦5 & 3",
+V:"`&` `|` `^` `~` `<<` `>>`（`&` `|` は真偽値にも使える）¦5 & 3",
+G:"`&` `|` `^` `<<` `>>`。ビット反転は `^x`、`&^` はビットクリア¦5 &^ 3"}],
+["構文","範囲・展開（ .. ... * ）","JPYVG",{
+J:"`...` で配列・引数を展開（スプレッド）¦[...a, ...b]\nf(...args)",
+P:"`...$args` で展開¦f(...$args)",
+Y:"`*` `**` で展開。範囲は `range(1, 5)`（1〜4）¦f(*args)\nrange(1, 5)",
+R:"範囲は `1..5`（終端を含む）と `1...5`（終端を含まない）¦(1..5).to_a  # => [1,2,3,4,5]\n(1...5).to_a  # => [1,2,3,4]",
+V:"可変長引数は `int... a`¦void f(int... a) { }",
+G:"スライスの展開は `a...`¦f(a...)"}],
+["構文","数値リテラル（ 0x 1_000 ）","PJYVG",{
+J:"`0x1F`（16進）、`0b101`（2進）、`1_000`（桁区切り）¦0x1F\n1_000_000",
+O:"10進のみ。16進・桁区切り・先頭ゼロは不可¦{\"n\": 1000}",
+P:"`0x1F`、`0b101`、`1_000`¦0x1F\n1_000",
+Y:"`0x1F`、`0b101`、`1_000`¦0x1F\n1_000",
+R:"`1_234`（桁区切り）、`0x`（16進）、`0b`（2進）、`0` または `0o`（8進）¦1_234\n0x1F",
+V:"`0x1F`、`0b101`、`1_000`¦0x1F\n1_000",
+G:"`0x1F`、`0b101`、`0o17`（8進）、`1_000`¦0x1F\n1_000"}],
+["構文","ループ（ for while foreach ）","S",{
+J:"`for (let i = 0; i < n; i++) { }`。配列の要素は `for (const v of arr) { }`（`for...in` はキーを回す）¦for (const v of [1, 2, 3]) { }\nwhile (cond) { }",
+P:"`for` `while` のほか、配列は `foreach ($arr as $v) { }`¦foreach ($arr as $k => $v) { }",
+S:"繰り返しは書かず、行の集まりをまとめて処理するのが基本（ループ構文はDB製品の拡張機能）",
+Y:"`for v in seq:` は要素を順に取り出す。C風の `for (;;)` はない。`while cond:` もある¦for v in [1, 2, 3]:\n    print(v)\nfor i in range(3):\n    ...",
+R:"`arr.each do |v| ... end`、`while cond ... end`¦[1, 2, 3].each do |v|\n  puts v\nend",
+V:"`for (int i = 0; i < n; i++) { }`、拡張for `for (int v : arr) { }`¦for (int v : arr) { }",
+G:"ループは `for` だけ（`while` はない）。条件だけ書けば while の代わり、`range` で要素を回す¦for i := 0; i < 3; i++ { }\nfor cond { }\nfor _, v := range arr { }"}],
+["構文","例外処理（ try catch / except / rescue ）","G",{
+J:"`try { } catch (e) { } finally { }`、投げるのは `throw new Error(\"msg\")`¦try { f(); } catch (e) { }",
+P:"`try { } catch (Exception $e) { } finally { }`、`throw new Exception(\"msg\");`¦try { f(); } catch (Exception $e) { }",
+Y:"`try:` `except エラー名 as e:` `finally:`、投げるのは `raise`¦try:\n    f()\nexcept ValueError as e:\n    ...",
+R:"`begin ... rescue => e ... ensure ... end`、投げるのは `raise`¦begin\n  f\nrescue => e\n  puts e\nend",
+V:"`try { } catch (Exception e) { } finally { }`、`throw new Exception(\"msg\");`¦try { f(); } catch (Exception e) { }",
+G:"例外はなく、エラーを戻り値で返して `if err != nil { }` で確認する¦v, err := f()\nif err != nil {\n    return err\n}"}],
+["構文","連想配列・辞書（ { } => : ）","JYVG",{
+J:"オブジェクト `{ key: 値 }`（キーに記号を含むときは引用符）¦const o = { a: 1, \"b-c\": 2 };",
+O:"`{ \"key\": 値 }`。キーは二重引用符の文字列¦{\"a\": 1}",
+P:"`[\"key\" => 値]`（`=>` でキーと値を結ぶ）¦$a = [\"a\" => 1];",
+Y:"`dict`：`{\"key\": 値}`¦d = {\"a\": 1}",
+R:"`{ \"a\" => 1 }` または シンボルキー `{ a: 1 }`¦h = { a: 1, \"b\" => 2 }",
+V:"`Map` を使う。リテラルはない¦Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);",
+G:"`map[キー型]値型{ }`¦m := map[string]int{\"a\": 1}"}],
+["構文","クラス・オブジェクト（ class new this self ）","RVG",{
+J:"`class X { constructor() { this.a = 1; } }`、生成は `new X()`、自分自身は `this`¦class A {\n  constructor(n) { this.n = n; }\n}\nconst a = new A(1);",
+P:"`class X { }`、生成は `new X()`、メンバーは `$obj->name`、静的は `X::name`、自分自身は `$this`¦$a = new A(1);\necho $a->n;",
+Y:"`class X:`、生成は `X()`（`new` は不要）、メソッドの第1引数に `self` を書く¦class A:\n    def __init__(self, n):\n        self.n = n\na = A(1)",
+R:"`class X ... end`、生成は `X.new`、インスタンス変数は `@name`¦class A\n  def initialize(n)\n    @n = n\n  end\nend\na = A.new(1)",
+V:"すべてクラスの中に書く。生成は `new X()`、自分自身は `this`¦A a = new A(1);",
+G:"クラスはなく、`struct` にメソッドを付ける。`new` ではなく `X{ }` で生成する¦type A struct{ N int }\na := A{N: 1}"}],
+["構文","メンバー参照・特殊な記号（ . -> :: @ $ <- ）","RVG",{
+J:"`.` でメンバー参照。`?.` は安全な参照¦obj.name\nobj?.name",
+P:"`->`（オブジェクト）、`::`（静的・定数）、`?->`（安全な参照）、`=>`（連想配列）、`$`（変数）¦$obj->name\nA::NAME",
+Y:"メンバー参照は `.` のみ。`->` や `::` は使わない¦obj.name",
+R:"`.`（呼び出し）、`::`（定数・名前空間）、`@`（インスタンス変数）、`$`（グローバル変数）¦@name\nMath::PI",
+V:"`.`（メンバー）、`::`（メソッド参照）¦obj.name\nString::valueOf",
+G:"`.`（メンバー）、`<-`（チャネルの送受信）、`:=`（短縮宣言）¦ch <- 1\nv := <-ch"}],
+["構文","読み込み（ import include require ）","HCRVG",{
+H:"`<script src=\"a.js\">` と `<link rel=\"stylesheet\" href=\"a.css\">`",
+C:"`@import url(\"a.css\");`",
+J:"`import { x } from \"./x.js\";`（ES modules）¦import { x } from \"./x.js\";",
+P:"`include` `require`（`_once` 付きは1回だけ読む）。`use` は名前空間用¦require_once \"a.php\";",
+Y:"`import x` または `from x import y`¦import os\nfrom math import pi",
+R:"`require \"x\"`、同じフォルダのファイルは `require_relative`¦require_relative \"a\"",
+V:"`import java.util.List;`¦import java.util.List;",
+G:"`import \"fmt\"`、複数は `import ( ... )`。使わない import はエラーになる¦import \"fmt\""}],
+["構文","出力（ print echo console.log ）","JYRVGS",{
+J:"`console.log(x)`¦console.log(\"hi\")",
+P:"`echo x;`（`print` も可）¦echo \"hi\";",
+S:"`SELECT x;` で結果を返す¦SELECT 'hi';",
+Y:"`print(x)`¦print(\"hi\")",
+R:"`puts x`（改行あり）、`print x`（改行なし）¦puts \"hi\"",
+V:"`System.out.println(x);`¦System.out.println(\"hi\");",
+G:"`fmt.Println(x)`（`fmt` の import が必要）¦fmt.Println(\"hi\")"}],
+["構文","switch・match（複数分岐）","JG",{
+J:"`switch (x) { case 1: ...; break; default: ... }`。`break` を忘れると次の case へ進む¦switch (x) {\n  case 1: f(); break;\n  default: g();\n}",
+P:"`switch` と、PHP 8 以降の `match`（値を返す式）¦$r = match($x) { 1 => \"a\", default => \"b\" };",
+Y:"`switch` はなく `if ... elif` で書く。3.10 以降は `match` 文もある¦if x == 1:\n    ...\nelif x == 2:\n    ...",
+R:"`case x when 1 then ... else ... end`¦case x\nwhen 1 then f\nelse g\nend",
+V:"`switch (x) { case 1: ...; break; }`¦switch (x) {\n  case 1: f(); break;\n}",
+G:"`switch x { case 1: ... }`（`break` は不要）¦switch x {\ncase 1:\n    f()\n}"}],
+["構文","括弧の使い分け（ ( ) { } [ ] ）","HCJPYRVG",{
+J:"`( )` 呼び出し・条件、`{ }` ブロック・オブジェクト、`[ ]` 配列・添字¦if (a) { f(x[0]); }",
+P:"`( )` 呼び出し・条件、`{ }` ブロック、`[ ]` 配列・添字¦if ($a) { f($x[0]); }",
+Y:"`( )` 呼び出し・タプル、`[ ]` リスト・添字、`{ }` 辞書・集合。ブロックには括弧を使わない¦f(x[0])",
+R:"呼び出しの `( )` は省略できる。`{ }` はブロックまたはハッシュ、`[ ]` は配列¦puts x[0]",
+V:"`( )` 呼び出し・条件、`{ }` ブロック・配列の初期化、`[ ]` 配列の添字¦if (a) { f(x[0]); }",
+G:"条件に `( )` は不要。`{ }` は必須で、開き括弧は行末に置く¦if a {\n    f(x[0])\n}"}],
+["文字列","エスケープ（ \\n \\\" \\\\ ）","HSJYVG",{
+H:"特殊文字は文字参照で書く：`&lt;` `&gt;` `&amp;` `&quot;`¦&lt;div&gt;",
+J:"`\\n`（改行）、`\\t`（タブ）、`\\\"`、`\\\\`¦\"a\\nb\"",
+O:"`\\n` `\\\"` `\\\\` `\\uXXXX` などが使える¦{\"t\": \"a\\nb\"}",
+P:"`\"` の中では `\\n` などが効く。`'` の中では `\\'` と `\\\\` だけ¦'a\\nb'  // \\n は文字のまま",
+S:"`'` の中で単引用符を表すには `''` と書く¦'it''s'",
+Y:"`\\n` `\\t` `\\\\`。エスケープを無効にするには `r\"...\"`¦r\"C:\\new\"",
+R:"`\"` の中では `\\n` などが効く。`'` の中では `\\'` と `\\\\` だけ¦'a\\nb'  # \\n は文字のまま",
+V:"`\\n` `\\t` `\\\"` `\\\\`¦\"a\\nb\"",
+G:"`\\n` `\\t`。エスケープなしの文字列はバッククォート¦\"a\\nb\""}],
+["値と比較","型変換（文字列⇔数値）","JPSYRVG",{
+J:"`Number(\"5\")`、`parseInt(\"5\", 10)`、`String(5)`¦Number(\"5\")",
+P:"`(int)\"5\"`、`intval(\"5\")`、`(string)5`¦(int)\"5\"",
+S:"`CAST(x AS INTEGER)`（PostgreSQLは `x::integer` も可）¦CAST('5' AS INTEGER)",
+Y:"`int(\"5\")`、`str(5)`。変換できない文字列は `ValueError`¦int(\"5\")",
+R:"`\"5\".to_i`、`5.to_s`¦\"5\".to_i",
+V:"`Integer.parseInt(\"5\")`、`String.valueOf(5)`¦Integer.parseInt(\"5\")",
+G:"`strconv.Atoi(\"5\")`（エラーも返す）、`strconv.Itoa(5)`¦n, err := strconv.Atoi(\"5\")"}],
+["文字列","文字列の長さ・切り出し","JSYRV",{
+J:"`s.length`（UTF-16の単位数）、切り出しは `s.slice(0, 3)`¦\"hello\".length  // 5\n\"hello\".slice(0, 3)  // \"hel\"",
+P:"`strlen($s)` は文字数ではなくバイト数。日本語の文字数は `mb_strlen($s)`、切り出しは `substr` / `mb_substr`¦strlen(\"あ\")     // 3\nmb_strlen(\"あ\")  // 1",
+S:"`LENGTH(s)`、切り出しは `SUBSTRING(s FROM 1 FOR 3)`。MySQLの `LENGTH` はバイト数で、文字数は `CHAR_LENGTH`¦SUBSTRING('hello' FROM 1 FOR 3)  -- 'hel'",
+Y:"`len(s)` は文字数。切り出しは `s[0:3]`¦len(\"hello\")  # 5\n\"hello\"[0:3]  # 'hel'",
+R:"`s.length`、切り出しは `s[0, 3]`（開始位置と長さ）¦\"hello\"[0, 3]  # => \"hel\"",
+V:"`s.length()`（メソッド）、切り出しは `s.substring(0, 3)`¦\"hello\".substring(0, 3)  // \"hel\"",
+G:"`len(s)` は文字数ではなくバイト数。文字数は `utf8.RuneCountInString(s)`。`s[0:3]` もバイト位置¦len(\"あ\")  // 3\nutf8.RuneCountInString(\"あ\")  // 1"}],
+["構文","日付・時刻（現在時刻の取得）","PSY",{
+J:"`new Date()` で現在時刻。`getMonth()` は 0 始まり（1月が 0）¦const d = new Date();\nd.getMonth()  // 1月なら 0",
+P:"`date(\"Y-m-d H:i:s\")` または `new DateTime()`¦echo date(\"Y-m-d\");",
+S:"`CURRENT_TIMESTAMP`（日付だけなら `CURRENT_DATE`）¦SELECT CURRENT_TIMESTAMP;",
+Y:"`datetime.now()`（`from datetime import datetime`）¦datetime.now()",
+R:"`Time.now`¦Time.now",
+V:"`LocalDateTime.now()`（`java.time`）¦LocalDateTime.now()",
+G:"`time.Now()`。書式は独特で、基準日時 `2006-01-02 15:04:05` の形で書く¦time.Now().Format(\"2006-01-02\")"}],
+["構文","ファイルの読み書き","JPYVG",{
+J:"ブラウザのJSは直接ファイルを読めない。Node.js では `fs.readFileSync`¦const fs = require(\"fs\");\nfs.readFileSync(\"a.txt\", \"utf8\")",
+P:"`file_get_contents(\"a.txt\")`、書き込みは `file_put_contents`¦$t = file_get_contents(\"a.txt\");",
+Y:"`with open(\"a.txt\") as f:`（ブロックを出ると自動で閉じる）¦with open(\"a.txt\", encoding=\"utf-8\") as f:\n    t = f.read()",
+R:"`File.read(\"a.txt\")`¦t = File.read(\"a.txt\")",
+V:"`Files.readString(Path.of(\"a.txt\"))`（Java 11 以降）¦String t = Files.readString(Path.of(\"a.txt\"));",
+G:"`os.ReadFile(\"a.txt\")`（内容とエラーの2つを返す）¦b, err := os.ReadFile(\"a.txt\")"}],
+["構文","非同期処理（ async await ）","PYRV",{
+J:"`async function f() { await g(); }`。`await` は Promise の完了を待つ¦async function f() {\n  const r = await fetch(url);\n}",
+P:"標準の `async` `await` 構文はない（ライブラリや Fibers を使う）",
+Y:"`async def f():` と `await g()`（`asyncio` と組み合わせて使う）¦async def f():\n    await g()",
+R:"標準の `async` `await` 構文はない（`Thread` やライブラリを使う）",
+V:"標準の `async` `await` 構文はない。`CompletableFuture` や仮想スレッドなどを使う¦CompletableFuture.supplyAsync(() -> f());",
+G:"`go f()` で並行実行（goroutine）。やりとりはチャネル `<-` で行う¦go f()\nch := make(chan int)"}],
+["構文","型の宣言・型注釈","JPSYRVG",{
+J:"型の指定はない。型が必要なら TypeScript で `let a: number = 1;`¦let a: number = 1;  // TypeScript",
+P:"型宣言は任意：`function f(int $a): int`¦function f(int $a): int { return $a; }",
+S:"列に型を指定する¦CREATE TABLE t (id INTEGER, name VARCHAR(50));",
+Y:"型ヒントは任意で、実行時には強制されない：`def f(a: int) -> int:`¦def f(a: int) -> int:\n    return a",
+R:"型の指定は書かない",
+V:"型の指定は必須¦int a = 1;",
+G:"型の指定は必須（`:=` なら推論）¦var a int = 1\nb := 2"}],
+["構文","リスト・配列の操作（追加・長さ・末尾）","JPYRVG",{
+J:"`arr.push(x)`、長さは `arr.length`、末尾は `arr.at(-1)`¦arr.push(4);\narr.length",
+P:"`$arr[] = $x;`、長さは `count($arr)`¦$arr[] = 4;\ncount($arr)",
+Y:"`arr.append(x)`、長さは `len(arr)`、末尾は `arr[-1]`¦arr.append(4)\nlen(arr)\narr[-1]",
+R:"`arr << x`、長さは `arr.length`、末尾は `arr[-1]`¦arr << 4\narr.length",
+V:"配列は長さ固定（`a.length`）。追加できるのは `List`：`list.add(x)`、`list.size()`¦list.add(4);\nlist.size()",
+G:"`arr = append(arr, x)`、長さは `len(arr)`¦arr = append(arr, 4)\nlen(arr)"}],
+["文字列", "置換（replace）", "S", {"J": "`replace` は最初の1か所だけ置換する。すべて置換するには `replaceAll`（文字列を渡す）¦\"a-b-c\".replace(\"-\", \"+\")     // \"a+b-c\"\n\"a-b-c\".replaceAll(\"-\", \"+\")  // \"a+b+c\"", "P": "`str_replace(検索, 置換, 対象)` はすべて置換する（引数の順序に注意）¦str_replace(\"-\", \"+\", \"a-b-c\")  // \"a+b+c\"", "Y": "`s.replace(検索, 置換)` はすべて置換する。回数は第3引数で制限できる¦\"a-b-c\".replace(\"-\", \"+\")  # 'a+b+c'", "R": "`s.sub` は最初の1か所、`s.gsub` はすべて置換¦\"a-b-c\".gsub(\"-\", \"+\")  # => \"a+b+c\"", "V": "`s.replace(a, b)` は文字列そのものをすべて置換。正規表現を使うなら `s.replaceAll(正規表現, 置換)`¦\"a-b-c\".replace(\"-\", \"+\")", "G": "`strings.ReplaceAll(s, old, new)`（`strings` の import が必要）¦strings.ReplaceAll(\"a-b-c\", \"-\", \"+\")", "S": "`REPLACE(文字列, 検索, 置換)`¦SELECT REPLACE('a-b-c', '-', '+');"}],
+["文字列", "分割・結合（split / join）", "PYRVS", {"J": "`s.split(\",\")` と `arr.join(\",\")`¦\"a,b\".split(\",\")  // [\"a\", \"b\"]\n[\"a\", \"b\"].join(\"-\")  // \"a-b\"", "P": "`explode(区切り, 文字列)` と `implode(区切り, 配列)`¦explode(\",\", \"a,b\")\nimplode(\"-\", [\"a\", \"b\"])", "Y": "`s.split(\",\")`。結合は区切り文字の側のメソッド `\",\".join(list)`（リスト側ではない）¦\"a,b\".split(\",\")\n\"-\".join([\"a\", \"b\"])", "R": "`s.split(\",\")` と `arr.join(\",\")`¦\"a,b\".split(\",\")\n[\"a\", \"b\"].join(\"-\")", "V": "`s.split(\",\")`（引数は正規表現として扱われる）。結合は `String.join(\",\", list)`¦\"a,b\".split(\",\")\nString.join(\"-\", list)", "G": "`strings.Split(s, \",\")` と `strings.Join(parts, \",\")`¦strings.Split(\"a,b\", \",\")\nstrings.Join(parts, \"-\")", "S": "行を1つの文字列にまとめるのは `STRING_AGG(列, ',')`（PostgreSQL）。MySQL は `GROUP_CONCAT(列)`¦SELECT STRING_AGG(name, ',') FROM users;"}],
+["文字列", "前後の空白除去・大文字小文字の変換", "JPYRVS", {"J": "`s.trim()`、`s.toUpperCase()`、`s.toLowerCase()`¦\"  a \".trim()  // \"a\"", "P": "`trim($s)`、`strtoupper($s)`、`strtolower($s)`。日本語を含む場合は `mb_` 付きの関数を使う¦trim(\"  a \")", "Y": "`s.strip()`、`s.upper()`、`s.lower()`¦\"  a \".strip()", "R": "`s.strip`、`s.upcase`、`s.downcase`¦\"  a \".strip", "V": "`s.trim()`、`s.toUpperCase()`、`s.toLowerCase()`¦\" a \".trim()", "G": "`strings.TrimSpace(s)`、`strings.ToUpper(s)`、`strings.ToLower(s)`¦strings.TrimSpace(\"  a \")", "S": "`TRIM(s)`、`UPPER(s)`、`LOWER(s)`¦SELECT UPPER(TRIM('  a '));"}],
+["文字列", "含む・始まる・終わるの判定", "JYRVS", {"J": "`s.includes(x)`、`s.startsWith(x)`、`s.endsWith(x)`¦\"hello\".includes(\"ell\")  // true", "P": "PHP 8 以降は `str_contains($s, $x)`、`str_starts_with`、`str_ends_with`¦str_contains(\"hello\", \"ell\")", "Y": "`x in s`、`s.startswith(x)`、`s.endswith(x)`¦\"ell\" in \"hello\"  # True", "R": "`s.include?(x)`、`s.start_with?(x)`、`s.end_with?(x)`¦\"hello\".include?(\"ell\")", "V": "`s.contains(x)`、`s.startsWith(x)`、`s.endsWith(x)`¦\"hello\".contains(\"ell\")", "G": "`strings.Contains(s, x)`、`strings.HasPrefix(s, x)`、`strings.HasSuffix(s, x)`¦strings.Contains(\"hello\", \"ell\")", "S": "`LIKE` で書く：含む `'%x%'`、始まる `'x%'`、終わる `'%x'`¦WHERE name LIKE 'a%'"}],
+["データ操作", "配列の変換・絞り込み（map / filter）", "JPRVG", {"J": "`arr.map(f)`（変換）と `arr.filter(f)`（絞り込み）。元の配列は変えず、新しい配列を返す¦[1, 2, 3].map(x => x * 2)  // [2, 4, 6]\n[1, 2, 3].filter(x => x > 1)  // [2, 3]", "P": "`array_map(f, $arr)` と `array_filter($arr, f)`（関数と配列の引数の順序が関数ごとに違う）¦array_map(fn($x) => $x * 2, [1, 2, 3]);", "Y": "リスト内包表記 `[式 for x in 配列 if 条件]` で書く（`map` / `filter` 関数もある）¦[x * 2 for x in [1, 2, 3]]\n[x for x in [1, 2, 3] if x > 1]", "R": "`arr.map { |x| ... }` と `arr.select { |x| ... }`¦[1, 2, 3].map { |x| x * 2 }", "V": "Stream を使う¦list.stream().map(x -> x * 2).toList();", "G": "`map` や `filter` の関数はなく、`for` ループで書く¦out := []int{}\nfor _, x := range arr {\n    out = append(out, x*2)\n}", "S": "変換は `SELECT` 句、絞り込みは `WHERE` 句¦SELECT price * 2 FROM t WHERE price > 100;"}],
+["データ操作", "並べ替え（sort）", "PRV", {"J": "`arr.sort()` は元の配列を並べ替え、既定では文字列として比較する。数値は比較関数を渡す。元を残すなら `toSorted()`¦[10, 9, 1].sort()  // [1, 10, 9]\n[10, 9, 1].sort((a, b) => a - b)  // [1, 9, 10]", "P": "`sort($arr)` は元の配列を並べ替える。独自の比較は `usort($arr, 関数)`¦sort($arr);", "Y": "`sorted(arr)` は新しいリストを返し、`arr.sort()` は元のリストを並べ替える（戻り値は `None`）。`key=` と `reverse=True` が使える¦sorted([3, 1, 2], reverse=True)\narr.sort(key=len)", "R": "`arr.sort`（新しい配列）、`arr.sort!`（元を変更）、`arr.sort_by { |x| ... }`¦arr.sort_by { |x| x.size }", "V": "`Collections.sort(list)`、配列は `Arrays.sort(arr)`¦Collections.sort(list);", "G": "`slices.Sort(s)`（Go 1.21 以降）、独自の比較は `sort.Slice(s, func(i, j int) bool { ... })`¦slices.Sort(s)", "S": "`ORDER BY 列 ASC`（昇順）、`DESC`（降順）。指定しないと行の順序は保証されない¦SELECT * FROM t ORDER BY age DESC;"}],
+["データ操作", "辞書の操作（取得・存在確認・追加・削除）", "JPYRVG", {"J": "取得は `o.key` または `o[\"key\"]`、存在確認は `\"key\" in o`、削除は `delete o.key`¦const o = {a: 1};\no.b = 2;\n\"a\" in o  // true\ndelete o.a;", "P": "取得は `$a[\"key\"]`、存在確認は `isset($a[\"key\"])` または `array_key_exists`、削除は `unset($a[\"key\"])`¦$a[\"b\"] = 2;\nisset($a[\"a\"]);", "Y": "取得は `d[\"key\"]`（なければ `KeyError`）、`d.get(\"key\", 既定値)` なら安全。存在確認は `\"key\" in d`、削除は `del d[\"key\"]`¦d = {\"a\": 1}\nd.get(\"z\", 0)  # 0\n\"a\" in d  # True", "R": "取得は `h[:a]`、存在確認は `h.key?(:a)`、削除は `h.delete(:a)`¦h = { a: 1 }\nh.key?(:a)", "V": "`map.get(\"key\")`、`map.put(\"key\", v)`、`map.containsKey(\"key\")`、`map.remove(\"key\")`¦map.put(\"a\", 1);\nmap.containsKey(\"a\");", "G": "`v, ok := m[\"key\"]`（`ok` が存在確認）、追加は `m[\"key\"] = v`、削除は `delete(m, \"key\")`¦v, ok := m[\"a\"]\ndelete(m, \"a\")"}],
+["データ操作", "JSONの読み込み・書き出し", "JPYRVG", {"J": "文字列から値は `JSON.parse(s)`、値から文字列は `JSON.stringify(v)`¦JSON.parse('{\"a\": 1}')\nJSON.stringify({a: 1})", "P": "`json_decode($s, true)`（第2引数 `true` で連想配列）、`json_encode($v)`¦$a = json_decode('{\"a\": 1}', true);", "Y": "`import json` して `json.loads(s)`、`json.dumps(v)`¦import json\njson.loads('{\"a\": 1}')", "R": "`require \"json\"` して `JSON.parse(s)`、`v.to_json`¦require \"json\"\nJSON.parse('{\"a\": 1}')", "V": "標準ライブラリにはJSON用の機能がなく、Jackson や Gson などのライブラリを使う", "G": "`encoding/json` の `json.Unmarshal(bytes, &v)`（読み込み）と `json.Marshal(v)`（書き出し）¦json.Unmarshal(data, &v)"}],
+["HTML/CSS", "HTMLの基本構造", "", {"H": "`<!DOCTYPE html>` で始め、`<html lang=\"ja\">` の中に `<head>`（`<meta charset=\"UTF-8\">` と `<title>`）と `<body>` を書く¦<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>題名<\/title>\n<\/head>\n<body>\n  本文\n<\/body>\n<\/html>"}],
+["HTML/CSS", "HTML属性・よく使うタグ", "", {"H": "属性は `名前=\"値\"`。`checked` `disabled` のような真偽値の属性は、書けば真、書かなければ偽（`=\"false\"` と書いても偽にならない）。`class` は空白区切りで複数指定でき、独自のデータは `data-*` に書く。リンクは `<a href>`、画像は `<img src alt>`¦<input type=\"checkbox\" checked disabled>\n<div class=\"a b\" data-id=\"5\"><\/div>\n<a href=\"https://example.com\">リンク<\/a>\n<img src=\"a.png\" alt=\"説明\">"}],
+["HTML/CSS", "CSSセレクタ（どの要素に当てるか）", "", {"C": "要素名 `p`、クラス `.a`、ID `#x`、子孫（空白で区切る）`div p`、直接の子 `div > p`、すぐ隣の兄弟 `h1 + p`、複数 `h1, h2`、状態 `a:hover`、擬似要素 `p::first-line`¦p { }\n.box { }\n#main { }\ndiv p { }\ndiv > p { }\nh1, h2 { }\na:hover { }"}],
+["HTML/CSS", "CSSの単位と色", "C", {"C": "長さは `px`（画素）、`%`（親に対する割合）、`em`（その要素の文字サイズ）、`rem`（ルート要素の文字サイズ）、`vh` `vw`（画面の高さ・幅の1%）。`0` は単位を省略できる。色は `red`、`#ff0000`（`#f00` も可）、`rgb()`、`hsl()` で指定¦font-size: 1.2rem;\nwidth: 50%;\ncolor: #333;\nbackground: rgb(255 0 0);"}],
+["HTML/CSS", "CSSのショートハンド（margin / padding）", "", {"C": "値は1〜4個で書ける。1つ＝全辺、2つ＝上下と左右、3つ＝上・左右・下、4つ＝上・右・下・左（時計回り）。ブロックの水平中央寄せは `margin: 0 auto`¦margin: 10px;\nmargin: 5px 20px;\nmargin: 1px 2px 3px;\nmargin: 1px 2px 3px 4px;"}],
+["HTML/CSS", "CSSの優先順位（!important）", "C", {"C": "同じ要素に複数のルールが当たるとき、詳細度（ID ＞ クラス・擬似クラス ＞ 要素名）が高いものが優先され、同じなら後に書いたものが優先される。`!important` は最優先になるが、多用は避ける¦p { color: red; }\n.a { color: blue; }\np { color: green !important; }"}],
+["HTML/CSS", "メディアクエリ（レスポンシブ）", "", {"C": "画面幅などの条件で CSS を切り替える。`min-width` は「以上」、`max-width` は「以下」。条件は `and` で重ね、`,` は「または」。範囲の書き方 `(width >= 600px)` も使える¦@media (min-width: 600px) {\n  body { font-size: 18px; }\n}\n@media screen and (max-width: 600px) { }"}],
+["SQL", "SELECT（取得・絞り込み）", "", {"S": "`SELECT 列 FROM テーブル WHERE 条件;`。全列は `*`、別名は `AS`、重複を除くのは `DISTINCT`¦SELECT id, name AS n\nFROM users\nWHERE age >= 20;"}],
+["SQL", "INSERT・UPDATE・DELETE", "", {"S": "追加は `INSERT INTO`、更新は `UPDATE ... SET`、削除は `DELETE FROM`。`WHERE` を付け忘れると全行が対象になる¦INSERT INTO users (name, age) VALUES ('taro', 20);\nUPDATE users SET age = 21 WHERE name = 'taro';\nDELETE FROM users WHERE age < 0;"}],
+["SQL", "JOIN（表の結合）", "", {"S": "`FROM A JOIN B ON 条件`。`INNER JOIN` は両方にある行だけ、`LEFT JOIN` は左の表の行をすべて残して相手がなければ NULL、`RIGHT JOIN` はその逆、`CROSS JOIN` は全組み合わせ¦SELECT u.name, o.total\nFROM users u\nJOIN orders o ON o.user_id = u.id;"}],
+["SQL", "GROUP BY・ORDER BY・LIMIT", "S", {"S": "集計は `GROUP BY` と `COUNT` `SUM` `AVG`。グループの絞り込みは `HAVING`（`WHERE` は行の絞り込み）。並べ替えは `ORDER BY`、件数の制限は `LIMIT`（標準的な書き方は `FETCH FIRST n ROWS ONLY`、SQL Server は `TOP`）¦SELECT dept, COUNT(*)\nFROM emp\nGROUP BY dept\nHAVING COUNT(*) > 5\nORDER BY COUNT(*) DESC\nLIMIT 10;"}],
+["構文", "変数のスコープ・定数", "JPYRVG", {"J": "`const`（再代入できない）、`let`（宣言したブロックの中だけ有効）、`var`（関数全体で有効。旧来の書き方）¦const PI = 3.14;\nlet n = 1;", "P": "定数は `const NAME = 値;` または `define(\"NAME\", 値)`。関数の外の `$x` は関数の中からは直接使えない（引数で渡すか `global` を使う）¦const TAX = 0.1;", "Y": "定数を作る構文はなく、大文字の名前にして定数のつもりで扱う（慣例）。関数内で外の変数を書き換えるには `global` / `nonlocal`¦TAX = 0.1", "R": "大文字で始まる名前は定数（再代入すると警告）。`$x` はグローバル変数¦TAX = 0.1", "V": "`final int X = 1;`（再代入不可）。クラスの定数は `static final`¦final int X = 1;", "G": "`const X = 1`（定数）、`var` や `:=`（変数）¦const X = 1"}],
+["構文", "関数の引数（デフォルト値・可変長・複数の戻り値）", "JPYRVG", {"J": "デフォルト値は `function f(a = 1)`、可変長は `function f(...args)`。戻り値は1つ（複数は配列やオブジェクトで返す）¦function f(a = 1, ...rest) { }", "P": "デフォルト値は `function f($a = 1)`、可変長は `function f(...$args)`¦function f($a = 1, ...$rest) { }", "Y": "デフォルト値は `def f(a=1):`、可変長は `def f(*args, **kwargs):`。複数の値は `return a, b` で返せる¦def f(a=1, *args):\n    return a, 2", "R": "デフォルト値は `def f(a = 1)`、可変長は `def f(*args)`。複数の値は配列で返せる¦def f(a = 1, *rest)\n  [a, 2]\nend", "V": "デフォルト値はなく、オーバーロード（同名で引数違い）で代用する。可変長は `int... a`¦void f(int... a) { }", "G": "デフォルト値はない。可変長は `a ...int`。戻り値は複数返せる¦func f(a ...int) (int, error) {\n    return 1, nil\n}"}],
+["構文", "継承（extends）", "JPYRVG", {"J": "`class B extends A { constructor() { super(); } }`¦class B extends A { }", "P": "`class B extends A { }`。親のメソッドは `parent::f()`¦class B extends A { }", "Y": "`class B(A):`。親の呼び出しは `super()`¦class B(A):\n    pass", "R": "`class B < A ... end`。親の呼び出しは `super`¦class B < A\nend", "V": "`class B extends A { }`。インターフェースは `implements I`（継承できるクラスは1つだけ）¦class B extends A implements I { }", "G": "継承はなく、構造体の埋め込みで代用する¦type B struct {\n    A\n}"}],
+["構文", "列挙型（enum）", "JPYRVGS", {"J": "専用の構文はなく、`Object.freeze({ A: 1, B: 2 })` などで代用する（TypeScript には `enum` がある）¦const Color = Object.freeze({ RED: 1, GREEN: 2 });", "P": "PHP 8.1 以降は `enum`¦enum Suit { case Hearts; case Spades; }", "Y": "`enum` モジュールを使う¦from enum import Enum\nclass Color(Enum):\n    RED = 1", "R": "専用の構文はなく、シンボル（`:red`）や定数で代用する¦COLORS = [:red, :green]", "V": "`enum Color { RED, GREEN }`¦enum Color { RED, GREEN }", "G": "専用の構文はなく、`const` と `iota` で連番を作る¦const (\n    Red = iota\n    Green\n)", "S": "`CREATE TYPE color AS ENUM ('red', 'green');`（PostgreSQL）¦CREATE TYPE color AS ENUM ('red', 'green');"}],
+["構文", "数値の丸め・乱数", "PRVGS", {"J": "`Math.round(x)`（四捨五入。ちょうど .5 は +∞ 方向に丸めるため、`Math.round(-2.5)` は -2）、`Math.floor` / `Math.ceil`、乱数は `Math.random()`（0以上1未満）。小数の誤差に注意：`0.1 + 0.2` は `0.30000000000000004`¦Math.round(2.5)   // 3\nMath.round(-2.5)  // -2\nMath.random()", "P": "`round($x)`、`floor` / `ceil`、乱数は `random_int(1, 6)`¦random_int(1, 6)", "Y": "`round(x)` は偶数丸めで、`round(2.5)` は 2。`math.floor`、乱数は `random.random()`¦round(2.5)  # 2\nimport random\nrandom.randint(1, 6)", "R": "`x.round`、`x.floor`、乱数は `rand`（0以上1未満）、`rand(1..6)`¦rand(1..6)", "V": "`Math.round(x)`、`Math.floor`、乱数は `Math.random()`¦Math.round(2.5)", "G": "`math.Round(x)`、`math.Floor`、乱数は `rand.Intn(6)`（`math/rand`）¦rand.Intn(6)", "S": "`ROUND(x)`、`FLOOR(x)`、`CEIL(x)`、乱数は `RANDOM()`（PostgreSQL）、`RAND()`（MySQL）¦SELECT ROUND(2.567, 2);"}],
+["構文", "プログラムの入口・コマンドライン引数・環境変数", "JPYRVG", {"J": "入口はなく上から順に実行される。Node.js の引数は `process.argv`、環境変数は `process.env.NAME`¦process.env.HOME", "P": "上から順に実行される。引数は `$argv`、環境変数は `getenv(\"NAME\")`¦getenv(\"HOME\")", "Y": "上から順に実行される。入口を作るなら `if __name__ == \"__main__\":`。引数は `sys.argv`、環境変数は `os.environ[\"NAME\"]`¦if __name__ == \"__main__\":\n    main()", "R": "上から順に実行される。引数は `ARGV`、環境変数は `ENV[\"NAME\"]`¦ENV[\"HOME\"]", "V": "入口は `public static void main(String[] args)`。環境変数は `System.getenv(\"NAME\")`¦public static void main(String[] args) { }", "G": "入口は `package main` の `func main()`。引数は `os.Args`、環境変数は `os.Getenv(\"NAME\")`¦func main() { }"}],
+["ブラウザ操作", "要素の取得（querySelector）", "", {"J": "`document.querySelector(\"CSSセレクタ\")` は最初に一致した1つ、`querySelectorAll` は一致したすべて（NodeList）を返す。一致がないと `querySelector` は `null` になる。スクリプトが要素より前で実行されると取得できないため、`<script>` は `<\/body>` の直前に置くか `defer` を付ける¦const btn = document.querySelector(\"#save\");\nconst items = document.querySelectorAll(\".item\");"}],
+["ブラウザ操作", "イベントの登録（addEventListener）", "J", {"J": "`要素.addEventListener(\"click\", 関数)` で登録する。よく使うイベントは `click` `input` `submit` `keydown`。フォームの `submit` は `e.preventDefault()` で送信を止められる¦btn.addEventListener(\"click\", () => {\n  console.log(\"clicked\");\n});\nform.addEventListener(\"submit\", (e) => e.preventDefault());"}],
+["ブラウザ操作", "内容・クラスの変更（textContent / classList）", "", {"J": "文字は `el.textContent = \"...\"`（HTMLとしては解釈されない）。HTMLとして入れる `innerHTML` は、ユーザー入力を入れると危険。リンク先は `el.href = \"...\"`、クラスは `el.classList.add(\"a\")` と `el.classList.remove(\"a\")`¦el.textContent = \"保存しました\";\nel.classList.add(\"active\");\nel.classList.remove(\"hidden\");"}],
+["ブラウザ操作", "要素の作成・追加（createElement）", "", {"J": "`document.createElement(\"li\")` で作り、`親.appendChild(子)` で追加する。文字は `textContent` で入れる¦const li = document.createElement(\"li\");\nli.textContent = \"新しい項目\";\nlist.appendChild(li);"}],
+["ブラウザ操作", "API呼び出し（fetch / async await）", "", {"J": "`fetch(URL)` は Promise を返し、`await` で結果を待つ。404 や 500 でも例外にならないので、`response.ok`（200〜299）で確認する。JSONは `await response.json()`。`await` を付け忘れると、値ではなく Promise が返る。送信は `method` `headers` `body` を指定する¦async function load() {\n  const res = await fetch(\"/api/users\");\n  if (!res.ok) throw new Error(\"HTTP \" + res.status);\n  return await res.json();\n}\nfetch(\"/api/users\", {\n  method: \"POST\",\n  headers: {\"Content-Type\": \"application/json\"},\n  body: JSON.stringify({name: \"taro\"})\n});"}],
+["ブラウザ操作", "ブラウザへの保存（localStorage）", "J", {"J": "`localStorage.setItem(\"key\", 値)` と `getItem(\"key\")`。値は文字列として保存されるので、オブジェクトは `JSON.stringify` / `JSON.parse` を通す。保存が使えない環境もあるため `try / catch` で囲む¦localStorage.setItem(\"n\", JSON.stringify({a: 1}));\nJSON.parse(localStorage.getItem(\"n\"));"}],
+["HTML/CSS", "CSSレイアウト（flex）", "", {"C": "親に `display: flex` を指定すると、子要素が横一列に並ぶ。向きは `flex-direction`、並ぶ方向の配置は `justify-content`、交差する方向の配置は `align-items`、折り返しは `flex-wrap`、間隔は `gap`。`flex-direction: column` にすると、`justify-content` と `align-items` の向きが入れ替わる¦.row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}"}],
+["HTML/CSS", "CSSレイアウト（grid）", "", {"C": "親に `display: grid` を指定し、`grid-template-columns` で列を決める。`fr` は余りの割合で、`repeat(3, 1fr)` は3等分。`gap` で間隔を空ける（`gap` に `fr` は使えない）。`flex` は1方向、`grid` は縦横の2方向の配置に向く¦.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n.wide { grid-column: 1 / 3; }"}],
+["HTML/CSS", "CSSの表示と位置（display / position）", "C", {"C": "`display` は `block`（幅いっぱいで改行）、`inline`（文中に並ぶ）、`inline-block`、`none`（表示しない）、`flex`、`grid`。`position` は `static`（既定）、`relative`（元の位置が基準）、`absolute`（位置を決めた親が基準）、`fixed`（画面が基準）、`sticky`（スクロールで固定）¦.parent { position: relative; }\n.badge {\n  position: absolute;\n  top: 0;\n  right: 0;\n}"}],
+["HTML/CSS", "HTMLのフォーム", "H", {"H": "`<form action=\"送信先\" method=\"post\">` の中に入力欄を並べる。`<label for=\"id\">` と `<input id=\"id\">` を `for` と `id` で結ぶ。種類は `type`（`text` `password` `checkbox` `radio` `submit` など）、送信ボタンは `<button type=\"submit\">`。`name` 属性がない入力欄は送信されない¦<form action=\"/login\" method=\"post\">\n  <label for=\"u\">名前<\/label>\n  <input id=\"u\" name=\"user\" type=\"text\" required>\n  <button type=\"submit\">送信<\/button>\n<\/form>"}],
+["HTML/CSS", "HTMLの表（table）", "", {"H": "`<table>` の中に、見出し行 `<thead>`、本体 `<tbody>`、行 `<tr>`、見出しセル `<th>`、データセル `<td>` を入れる。セルの結合は `colspan`（横）と `rowspan`（縦）¦<table>\n  <thead><tr><th>名前<\/th><th>年齢<\/th><\/tr><\/thead>\n  <tbody><tr><td>太郎<\/td><td>20<\/td><\/tr><\/tbody>\n<\/table>"}],
+["HTML/CSS", "HTMLの区画・見出し・リスト", "", {"H": "ページの区画は `<header>` `<nav>` `<main>` `<article>` `<section>` `<footer>` で表す（見た目だけなら `<div>`）。見出しは `<h1>`〜`<h6>`、リストは番号なしの `<ul>` と番号ありの `<ol>` の中に `<li>` を入れる¦<header>サイト名<\/header>\n<main>\n  <article>\n    <h1>題名<\/h1>\n    <ul><li>項目<\/li><\/ul>\n  <\/article>\n<\/main>\n<footer>連絡先<\/footer>"}],
+["文字列", "正規表現の書き方", "PVS", {"J": "`.`（任意の1文字）、`\\d`（数字）、`\\w`（英数字と `_`）、`\\s`（空白）、`^` `$`（先頭・末尾）、`*`（0回以上）、`+`（1回以上）、`?`（0または1回）、`{n,m}`（n〜m回）、`[abc]`（どれか1文字）、`(...)`（グループ）、`|`（または）。リテラルは `/パターン/フラグ`（`i` は大小無視、`g` は全件、`m` は行ごとの `^` `$`）¦/^\\d{3}-\\d{4}$/.test(\"123-4567\")  // true\n\"a1b22\".match(/\\d+/g)  // [\"1\", \"22\"]", "P": "記法は同じ。`/` などで囲んだ文字列を `preg_match` に渡す¦preg_match('/^\\d{3}-\\d{4}$/', $s);", "Y": "記法は同じ。`\\` が二重にならないよう、生文字列 `r\"...\"` で書く¦import re\nre.search(r\"^\\d{3}-\\d{4}$\", \"123-4567\")", "R": "記法は同じ。`/パターン/` のリテラルで、`=~` で一致を調べる。`i` で大小を無視¦\"123-4567\" =~ /^\\d{3}-\\d{4}$/", "V": "文字列の中で `\\` を二重に書く（`\"\\\\d+\"`）。`Pattern.compile` で作る、または `s.matches(\"...\")`¦\"123-4567\".matches(\"\\\\d{3}-\\\\d{4}\")", "G": "記法は RE2。`\\d` `\\w` などは使えるが、先読み（`(?=...)`）と後方参照（`\\1`）は使えない。バッククォートの生文字列で書くと `\\` が二重にならない¦regexp.MustCompile(`^\\d{3}-\\d{4}$`)", "S": "PostgreSQL の `~`（大小区別あり）と `~*`（大小無視）で正規表現を使う。`LIKE` は別物（`%` と `_`）¦WHERE zip ~ '^[0-9]{3}-[0-9]{4}$'"}],
+["文字列", "正規表現のグループ・先読み・後方参照", "PYRV", {"J": "`(...)` でグループ化して取り出す。名前付きは `(?<名前>...)`、取り出さないグループは `(?:...)`、後方参照は `\\1`。先読みは `(?=...)` と `(?!...)`、後読みは `(?<=...)` と `(?<!...)`¦const m = \"2026-11\".match(/(?<y>\\d+)-(?<m>\\d+)/);\nm.groups.y  // \"2026\"", "P": "`(?<名前>...)` または `(?P<名前>...)`。先読みも使える¦preg_match('/(?<y>\\d+)-(?<m>\\d+)/', $s, $m);", "Y": "名前付きは `(?P<名前>...)`¦m = re.search(r\"(?P<y>\\d+)-(?P<m>\\d+)\", s)\nm.group(\"y\")", "R": "`(?<名前>...)`。先読みも使える¦\"2026-11\" =~ /(?<y>\\d+)-(?<m>\\d+)/", "V": "`(?<名前>...)`¦Pattern.compile(\"(?<y>\\\\d+)-(?<m>\\\\d+)\")", "G": "名前付きは `(?P<名前>...)`。先読みと後方参照は使えない¦regexp.MustCompile(`(?P<y>\\d+)-(?P<m>\\d+)`)"}],
+["TypeScript", "型注釈（変数・関数・戻り値）", "", {"J": "変数は `名前: 型`、関数は引数の後ろに型を書き、戻り値は `)` の後ろに `: 型` を付ける。型を書かなくても推論される。型は実行時にはすべて取り除かれて JavaScript になり、型エラーがあっても JavaScript は出力される¦let name: string = \"Alice\";\nfunction add(a: number, b: number): number {\n  return a + b;\n}\nconst xs: number[] = [1, 2, 3];"}],
+["TypeScript", "interface と type（オブジェクトの型）", "", {"J": "オブジェクトの形は `interface` か `type` で名前を付けられる。公式の入門では、まず `interface` を使い、`type` は必要な機能があるときに使うとされている。プロパティの区切りは `,` か `;` のどちらでもよい¦interface User {\n  id: number;\n  name: string;\n}\ntype Id = number | string;\nconst u: User = { id: 1, name: \"taro\" };"}],
+["TypeScript", "ユニオン型・型の絞り込み", "", {"J": "`A | B` は「どちらか」の型。文字列そのものを型にもできる（リテラル型）。ユニオンの値は `typeof` や `===` で調べて型を絞り込んでから使う。型は実行時に消えるので、種類を見分ける印（`kind` など）を値に持たせる書き方がよく使われる¦type Dir = \"left\" | \"right\";\nfunction f(x: number | string) {\n  if (typeof x === \"string\") return x.toUpperCase();\n  return x.toFixed(2);\n}"}],
+["TypeScript", "省略可能（?）と readonly", "", {"J": "プロパティ名や引数名の後ろに `?` を付けると省略可能（値は `undefined` になりうる）。`readonly` を付けたプロパティは再代入できない¦interface P {\n  name: string;\n  age?: number;\n  readonly id: number;\n}\nfunction f(a: number, b?: number) { }"}],
+["TypeScript", "ジェネリクス（<T>）", "", {"J": "型を変数のように扱う書き方。配列は `Array<number>`（`number[]` と同じ意味）。自作の関数や型には `<T>` を付ける。`T extends 条件` で、使える型を制限できる¦const a: Array<number> = [1, 2];\nfunction first<T>(xs: T[]): T {\n  return xs[0];\n}\ninterface Box<T> { value: T }"}],
+["TypeScript", "any・unknown・型アサーション（as）", "", {"J": "`any` は型チェックを無効にする（使わない方がよい）。`unknown` は何でも入るが、使う前に型を調べる必要がある。`値 as 型` は「この型だと分かっている」とコンパイラに伝えるだけで、値は変換されず、実行時には何も起きない。`: 型` と書ける場面では、`as` より優先する¦let u: unknown = \"x\";\nif (typeof u === \"string\") u.length;\nconst el = document.querySelector(\"#a\") as HTMLInputElement;"}],
+["TypeScript", "enum・タプル・ユーティリティ型", "", {"J": "`enum` は名前付き定数のまとまり（型だけでなく JavaScript にも実体が出力される。`const enum` は出力されず、使う場所に値が埋め込まれる）。タプルは長さと型が決まった配列 `[string, number]`。`Partial<T>`（すべて省略可）、`Pick<T, \"a\">`（一部だけ）、`Omit<T, \"a\">`（一部を除く）などの組み込みの型がある¦enum Color { Red, Green }\nlet t: [string, number] = [\"a\", 1];\ntype Opt = Partial<User>;"}],
+["ログ・テスト", "ログ出力とログレベル", "JPVB", {"J": "`console.log` `console.info` `console.warn` `console.error` を使い分ける¦console.log(\"debug\");\nconsole.warn(\"注意\");\nconsole.error(\"失敗\");", "P": "`error_log(\"メッセージ\")`（出力先は設定で決まる）¦error_log(\"failed\");", "Y": "`logging` モジュールの `DEBUG` `INFO` `WARNING` `ERROR` `CRITICAL` の5段階。既定では `WARNING` 以上だけが出力されるので、`INFO` を見たいときは `basicConfig` でレベルを下げる¦import logging\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger(__name__)\nlogger.info(\"start\")", "R": "標準の `Logger` を使う¦require \"logger\"\nlog = Logger.new($stdout)\nlog.info(\"start\")", "V": "標準は `java.util.logging`。実務では SLF4J などのライブラリもよく使われる¦Logger log = Logger.getLogger(\"app\");\nlog.info(\"start\");", "G": "`log.Println(\"メッセージ\")`。構造化ログには標準の `log/slog` も使える¦log.Println(\"start\")", "B": "エラーは標準エラー出力（`>&2`）へ出す¦echo \"error\" >&2"}],
+["ログ・テスト", "アサーション（assert）", "JPYVGB", {"J": "`console.assert(条件, メッセージ)` は、条件が偽のときだけメッセージを出力する（処理は止まらない）。止めたいときは Node.js の `assert` モジュールを使う¦console.assert(x > 0, \"x must be positive\");", "P": "`assert(条件)`。本番の設定では無効にできる¦assert($x > 0);", "Y": "`assert 条件, \"メッセージ\"`。最適化オプション（`-O`）を付けて実行すると無視される¦assert x > 0, \"x must be positive\"", "V": "`assert 条件 : \"メッセージ\";`。既定では無効で、`java -ea` で実行したときだけ働く¦assert x > 0 : \"x must be positive\";", "G": "標準にアサーションはなく、`if` で調べて `panic` するか、テストでは `t.Errorf` を使う¦if x <= 0 {\n    panic(\"x must be positive\")\n}", "B": "専用の仕組みはなく、条件を調べて終了コードで止める¦[ \"$x\" -gt 0 ] || exit 1"}],
+["ログ・テスト", "単体テスト（書き方と実行）", "RV", {"J": "Jest では `test(\"説明\", () => { ... })` に `expect(結果).toBe(期待値)` を書き、`describe` でまとめる。`toBe` は同一の値かどうか（`Object.is`）、オブジェクトの中身の比較は `toEqual`、小数は `toBeCloseTo`¦test(\"1 + 2 は 3\", () => {\n  expect(1 + 2).toBe(3);\n});\n// 実行: npx jest", "P": "PHPUnit では `TestCase` を継承して、`test` で始まるメソッドを書く¦class AddTest extends TestCase {\n  public function testAdd(): void {\n    $this->assertSame(3, 1 + 2);\n  }\n}", "Y": "pytest では `test_` で始まる関数に `assert` を書く。実行は `pytest`¦def test_add():\n    assert 1 + 2 == 3", "R": "RSpec では `describe` / `it` / `expect(...).to eq(...)` で書く¦RSpec.describe \"add\" do\n  it \"adds\" do\n    expect(1 + 2).to eq(3)\n  end\nend", "V": "JUnit では `@Test` を付けたメソッドに `assertEquals` を書く¦@Test\nvoid add() {\n  assertEquals(3, 1 + 2);\n}", "G": "ファイル名は `_test.go`、関数は `func TestXxx(t *testing.T)`、失敗は `t.Errorf`。実行は `go test ./...`¦func TestAdd(t *testing.T) {\n    if 1+2 != 3 {\n        t.Errorf(\"want 3\")\n    }\n}"}],
+["YAML", "YAMLの基本（インデント・キー・リスト・コメント）", "", {"L": "`キー: 値`（コロンの後ろに空白が必要）、リストは `- 値`、入れ子は半角スペースのインデントで表す（タブは使えない）。コメントは `#`。`{a: 1}` や `[1, 2]` の書き方もでき、JSON は YAML として読める（YAML 1.2）¦server:\n  host: \"127.0.0.1\"\n  port: 8080\n  tags:\n    - web\n    - api\n# コメント\nflow: {a: 1, b: [1, 2]}"}],
+["YAML", "YAMLの値の型（真偽値・null・数値・文字列）", "", {"L": "`true` / `false`、`null`（または `~`、空）、数値は `123` `4.5`。それ以外は文字列で、引用符は省略できる。`yes` `no` `on` `off` は YAML 1.1 では真偽値に変換され、1.2 では文字列。どちらの版か分からない場合は `\"no\"` のように引用符で囲むと安全。`:` や `#` を含む文字列、`-` `*` `&` `!` で始まる文字列も引用符で囲む¦enabled: true\nvalue: null\nport: 8080\ncountry: \"no\"\nurl: \"http://example.org/\""}],
+["YAML", "YAMLの複数行文字列（｜ と ＞）", "", {"L": "`|` は改行をそのまま保持し、`>` は改行を空白に折りたたむ（段落の空行は残る）。末尾の改行は、`|-`（除く）と `|+`（すべて残す）で変えられる。本文は次の行から、同じ深さでインデントする¦text: |\n  1行目\n  2行目\nsummary: >\n  長い文章を\n  折り返して書く\ntrimmed: |-\n  末尾の改行なし"}],
+["YAML", "YAMLのアンカー・エイリアス・複数ドキュメント", "L", {"L": "`&名前` で目印を付け、`*名前` で同じ内容を再利用する（`<<: *名前` で内容を取り込む書き方はよく使われるが、すべての読み取りツールが対応するとは限らない）。`---` で1つのファイルに複数のドキュメントを書ける。ツールによってはアンカーや複数ドキュメントに未対応¦base: &base\n  timeout: 30\ndev:\n  <<: *base\n  debug: true\n---\nsecond: doc"}],
+["Markdown", "Markdownの見出し・段落・改行", "", {"M": "見出しは `#` を1〜6個、続けて半角スペースと見出し文。段落は空行で区切る。行を切り替えるには、行末にスペース2つか `\\` を書く（単なる改行は空白として扱われる）¦# 大見出し\n## 中見出し\n\n段落1\n\n行末にスペース2つ  \n次の行\n行末にバックスラッシュ\\\n次の行"}],
+["Markdown", "Markdownの強調とリスト", "", {"M": "斜体は `*文字*` か `_文字_`、太字は `**文字**`（`_` は単語の途中の強調には使えない）。リストは `-` `*` `+`（番号なし）か `1.`（番号あり）で始め、入れ子はインデントで表す。記号の種類を変えると別のリストになる¦*斜体*  **太字**\n- 項目A\n- 項目B\n  - 入れ子\n1. 手順1\n2. 手順2"}],
+["Markdown", "Markdownのリンク・画像・コード", "", {"M": "リンクは `[表示文字](URL)`（`]` と `(` の間に空白を入れない）、画像は頭に `!` を付けた `![代替テキスト](画像URL)`。行内のコードはバッククォート1つで囲む。複数行のコードは、三連のバッククォートか `~~~` で囲み、言語名を添えられる。標準の CommonMark では、URL だけを書いても自動リンクにはならず、`<URL>` と書く¦[公式](https://example.com)\n![ロゴ](logo.png)\n`code`\n```js\nconsole.log(1);\n```"}],
+["Markdown", "Markdownの引用・水平線・表", "M", {"M": "引用は行頭に `>`。水平線は `---` か `***`。表は拡張仕様（GFM＝GitHub Flavored Markdown）で、`|` で区切り、2行目に `---` を並べる。列の寄せ方は `:---` `:---:` `---:` で指定する。拡張なので、使えないツールもある¦> 引用\n\n---\n\n| 名前 | 年齢 |\n|------|------|\n| 太郎 | 20 |"}],
+["Markdown", "Markdownのエスケープ", "", {"M": "記号そのものを書くときは、前に `\\` を付ける（CommonMark ではどの記号もエスケープできる）。HTML のタグもそのまま書けるが、ツールによって制限される¦\\*これは強調にならない\\*\n\\# 見出しにならない"}],
+["シェル", "シェルの変数（代入と参照）", "", {"B": "代入は `名前=値` で、`=` の前後に空白を入れない（空白があると、コマンドとして解釈されてエラーになる）。参照は `$名前` か `${名前}`。値に空白があるときは引用符で囲む。変数はすべて文字列として扱われる¦name=taro\necho \"$name\"\necho \"${name}_1\"\ncount=1    # OK\ncount = 1  # NG: コマンド扱い"}],
+["シェル", "シェルの引用符（' と \"）", "", {"B": "単引用符 `'...'` は中身を一切展開しない（`$` も文字のまま）。二重引用符 `\"...\"` は `$` `` ` `` `\\` だけが特別で、変数やコマンドの結果が展開される。空白を含む値が分割されないよう、変数は `\"$var\"` と囲むのが基本¦echo '$HOME'   # $HOME と表示される\necho \"$HOME\"   # /home/xxx など\nfile=\"my file.txt\"\ncat \"$file\""}],
+["シェル", "シェルの条件分岐と比較（if [ ]）", "", {"B": "`if [ 条件 ]; then ... elif ...; else ...; fi`。`[` の内側と `]` の前には空白が必須。数値は `-eq` `-ne` `-lt` `-le` `-gt` `-ge`、文字列は `=` と `!=`。`[[ ]]` は bash の拡張で、`<` `>` `==` が使える¦if [ \"$n\" -gt 10 ]; then\n  echo \"big\"\nelif [ \"$s\" = \"a\" ]; then\n  echo \"a\"\nelse\n  echo \"small\"\nfi"}],
+["シェル", "シェルのループ・関数", "B", {"B": "`for x in a b c; do ...; done`、`while 条件; do ...; done`。関数は `名前() { ...; }`、引数は `$1` `$2`（全部は `\"$@\"`、個数は `$#`）。`return` で返せるのは終了コードで、結果の文字列は `echo` で出して `$(...)` で受け取る¦for f in *.txt; do\n  echo \"$f\"\ndone\ngreet() {\n  echo \"Hello, $1\"\n}\ngreet taro"}],
+["シェル", "シェルの終了コードと &&・｜｜", "", {"B": "コマンドは終了コードを返し、`0` が成功、それ以外が失敗。直前の結果は `$?`。`a && b` は a が成功したときだけ b を実行、`a || b` は a が失敗したときだけ b を実行、`a; b` は順に実行する¦mkdir out && cd out\ncmd || echo \"failed\"\necho $?"}],
+["シェル", "シェルのパイプ・リダイレクト・コマンド置換", "B", {"B": "`|`（出力を次のコマンドの入力へ）、`>`（ファイルへ上書き）、`>>`（追記）、`<`（ファイルから入力）、`2>`（エラー出力）、`2>&1`（エラー出力を標準出力へまとめる）。コマンドの結果を値として使うには `$(コマンド)`¦ls | grep txt\necho hi > out.txt\ncmd > all.log 2>&1\nnow=$(date)"}],
+["シェル", "シェルの引数・環境変数・.env", "B", {"B": "スクリプトの引数は `$1` `$2`、全部は `\"$@\"`、個数は `$#`。環境変数は `export NAME=値` で子プロセスにも渡す。`.env` は `KEY=値` を1行ずつ書くファイルで、シェルでは `source .env` で読み込める。`.env` の書式はツールによって異なるが、`=` の前後に空白を入れず、値に空白があるときは引用符で囲むのが安全¦echo \"$1 $2\"\nexport API_URL=https://example.com\nsource .env"}]
+];
+const st={q:"",langs:new Set(L.map(x=>x[0])),cat:"すべて",my:new Set(),openMemo:new Set(),syn:true};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// 説明文中の `コード` を等幅で表示する。バッククォートそのものを含める場合は ``...`` と書く
+const fmt=s=>esc(s).replace(/``(.+?)``/g,(m,a)=>"<code>"+a.replace(/^ | $/g,"").replace(/`/g,"\u0001")+"</code>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\u0001/g,"`");
+
+// ---------- 保存データ（お気に入り・メモ・自作項目） ----------
+const KEY="webLangGuide.v1";
+let store={fav:{},memo:{},custom:[]},canStore=true;
+try{
+  localStorage.setItem("_t","1");localStorage.removeItem("_t");
+  const r=localStorage.getItem(KEY);
+  if(r){const o=JSON.parse(r);store.fav=o.fav||{};store.memo=o.memo||{};store.custom=Array.isArray(o.custom)?o.custom:[]}
+}catch(e){canStore=false}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));canStore=true}catch(e){canStore=false}document.getElementById("warn").hidden=canStore}
+const attr=s=>esc(s).replace(/"/g,"&quot;");
+const rowsToM=rows=>{const m={};for(const k in rows){const r=rows[k];if(r&&(r.t||r.c))m[k]=(r.t||"")+(r.c?"¦"+r.c:"")}return m};
+const EXTRA=[["コメント", {"L": "`#` から行末まで（複数行コメントの記法はない）¦# コメント\nkey: value", "B": "`#` から行末まで¦# コメント\necho hi", "M": "コメント専用の記法はなく、HTMLの `<!-- コメント -->` を使う（ツールによって扱いが異なる）¦<!-- 表示されないメモ -->"}, "BM"], ["大文字・小文字の区別", {"L": "キーも値も区別する（`Key` と `key` は別）", "B": "コマンド名・変数名は区別する（`$Name` と `$name` は別）¦name=a\nNAME=b"}, "LB"], ["空白・改行", {"L": "インデント（半角スペース）が構造を表し、タブは使えない。コロンの後ろには空白が必要¦a:\n  b: 1", "B": "空白は単語の区切り。`=` の前後は空白不可、`[ ]` の内側は空白が必須¦x=1    # OK\nx = 1  # NG"}, ""], ["文末・区切り", {"L": "改行で区切る。`;` は不要", "B": "改行か `;` で文を区切る¦cd /tmp; ls"}, "L"], ["引用符", {"L": "`\"` と `'` が使える。`\"` の中では `\\n` などが効き、`'` の中では効かず、単引用符は `''` と書く¦a: \"x\\ny\"\nb: 'it''s'", "B": "`'` は中身を展開せず、`\"` は変数などを展開する¦echo '$HOME'\necho \"$HOME\""}, ""], ["NULL・値なし", {"L": "`null`、`~`、または値を書かない¦a: null\nb: ~\nc:", "B": "null はなく、変数が空かどうかで判断する（`[ -z \"$x\" ]`）¦[ -z \"$x\" ] && echo empty"}, "B"], ["真偽値", {"L": "`true` `false`（YAML 1.2）。`yes` `no` は版によって扱いが違う¦ok: true", "B": "真偽値の型はなく、コマンドの終了コード（0が成功）で判断する¦if grep -q a f.txt; then echo found; fi"}, "B"], ["複数行の文字列", {"L": "`|`（改行を保持）、`>`（改行を空白に折りたたむ）¦text: |\n  1行目\n  2行目", "B": "ヒアドキュメント `<<EOF` ... `EOF`¦cat <<EOF\nline1\nline2\nEOF", "M": "段落内の改行は空白として扱われる。改行したいときは行末にスペース2つか `\\` を書く"}, "BM"], ["変数の埋め込み", {"B": "二重引用符の中で `$name` や `${name}`¦echo \"Hi $name\""}, ""], ["文字列の連結", {"B": "並べて書くだけ¦a=\"foo\"; b=\"bar\"\necho \"$a$b\""}, "B"], ["出力（", {"B": "`echo` や `printf`¦echo \"hi\""}, "B"], ["エスケープ", {"L": "二重引用符の中で `\\n` `\\\"` `\\\\`、単引用符の中では `''`", "B": "`\\` で直後の1文字をエスケープする¦echo \\$HOME  # $HOME と表示される", "M": "`\\*` のように前に `\\` を付ける¦\\*強調ではない\\*"}, "B"], ["連想配列・辞書", {"L": "`キー: 値` を並べ、入れ子はインデントで表す¦person:\n  name: John\n  age: 30", "B": "bash では `declare -A m` で連想配列を使える（古い bash では使えない場合がある）¦declare -A m\nm[a]=1\necho \"${m[a]}\""}, ""], ["条件分岐", {"B": "`if [ 条件 ]; then ...; fi`（詳細は「シェルの条件分岐と比較」）¦if [ \"$a\" = \"x\" ]; then echo y; fi"}, ""], ["ループ（", {"B": "`for x in a b c; do ...; done`¦for x in a b c; do echo \"$x\"; done"}, ""], ["関数の定義", {"B": "`名前() { ...; }`¦greet() { echo \"hi $1\"; }"}, ""], ["例外処理", {"B": "例外はなく、終了コードを確認する（`$?` や `||`）¦cmd || exit 1"}, ""], ["読み込み（", {"B": "`source ファイル` または `. ファイル`¦source ./env.sh"}, ""], ["数値の演算", {"B": "整数の計算は `$(( 式 ))`¦echo $(( 1 + 2 ))"}, ""]];
+const allItems=()=>D.map(([cat,title,u,m])=>{const mm=Object.assign({},m);let uu=u;EXTRA.filter(e=>title.startsWith(e[0])).forEach(e=>{Object.assign(mm,e[1]);uu+=e[2]||""});return {cat,title,u:uu,m:mm,id:title,custom:false}})
+  .concat(store.custom.map(x=>({cat:x.cat,title:x.title,u:"",m:rowsToM(x.rows||{}),id:x.id,custom:true})));
+const catList=()=>["すべて",...BASECATS,...store.custom.map(x=>x.cat).filter((c,i,a)=>c&&!BASECATS.includes(c)&&a.indexOf(c)===i)];
+const MYF=[["fav","★ お気に入り"],["memo","📝 メモあり"],["custom","✎ 自作"]];
+let memoTimer=null;
+
+// ---------- モーダル ----------
+const modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
+function openModal(html){mbox.innerHTML=html;modal.hidden=false;document.body.style.overflow="hidden"}
+function closeModal(){modal.hidden=true;mbox.innerHTML="";document.body.style.overflow=""}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeModal()});
+const $=id=>document.getElementById(id);
+
+function addRow(k,t,c){
+  const used=[...document.querySelectorAll("#f_rows .fk")].map(x=>x.value);
+  if(!k)k=(L.find(x=>!used.includes(x[0]))||L[0])[0];
+  const d=document.createElement("div");d.className="frow";
+  d.innerHTML=`<div class="fr1"><select class="fk">${L.map(([kk,n])=>`<option value="${kk}"${kk===k?" selected":""}>${n}</option>`).join("")}</select><button type="button" class="mini fdel">この言語を削除</button></div><textarea class="fx" rows="2" placeholder="書き方の説明">${esc(t||"")}</textarea><textarea class="fc" rows="2" placeholder="コード例（任意）" spellcheck="false">${esc(c||"")}</textarea>`;
+  d.querySelector(".fdel").onclick=()=>d.remove();
+  $("f_rows").appendChild(d);
+}
+function openForm(id){
+  const ex=id?store.custom.find(x=>x.id===id):null;
+  const rows=ex?Object.keys(ex.rows||{}).map(k=>[k,ex.rows[k].t||"",ex.rows[k].c||""]):[["","",""],["","",""]];
+  openModal(`<h3>${ex?"項目を編集":"項目を追加"}</h3>
+<label>カテゴリ（選ぶか、新しい名前を入力）<input id="f_cat" type="text" list="f_cats" value="${attr(ex?ex.cat:"構文")}"></label>
+<datalist id="f_cats">${catList().slice(1).map(c=>`<option value="${attr(c)}">`).join("")}</datalist>
+<label>項目名<input id="f_title" type="text" value="${attr(ex?ex.title:"")}" placeholder="例：文字列の置換"></label>
+<div class="lab2">言語ごとの書き方（説明の中で \`コード\` のようにバッククォートで囲むと等幅で表示されます）</div>
+<div id="f_rows"></div>
+<button type="button" class="mini" id="f_addrow">＋ 言語を追加</button>
+<div class="merr" id="f_err"></div>
+<div class="mfoot"><button type="button" class="mini" id="f_cancel">キャンセル</button><button type="button" class="mini pri" id="f_save">保存</button></div>`);
+  rows.forEach(r=>addRow(r[0],r[1],r[2]));
+  $("f_addrow").onclick=()=>addRow();
+  $("f_cancel").onclick=closeModal;
+  $("f_save").onclick=()=>{
+    const cat=$("f_cat").value.trim()||"構文",title=$("f_title").value.trim(),r={};
+    document.querySelectorAll("#f_rows .frow").forEach(d=>{
+      const k=d.querySelector(".fk").value,t=d.querySelector(".fx").value.trim(),c=d.querySelector(".fc").value.replace(/\s+$/,"");
+      if(t||c)r[k]={t,c};
+    });
+    if(!title){$("f_err").textContent="項目名を入力してください。";return}
+    if(!Object.keys(r).length){$("f_err").textContent="少なくとも1つの言語に、説明かコード例を入力してください。";return}
+    if(ex){ex.cat=cat;ex.title=title;ex.rows=r}
+    else store.custom.push({id:"c_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat,title,rows:r});
+    persist();closeModal();draw();
+  };
+}
+function exportObj(){return {app:"web-lang-guide",v:1,exportedAt:new Date().toISOString(),fav:store.fav,memo:store.memo,custom:store.custom}}
+function counts(){return {f:Object.keys(store.fav).filter(k=>store.fav[k]).length,m:Object.keys(store.memo).filter(k=>store.memo[k]).length,c:store.custom.length}}
+function applyImport(text,mode){
+  let o;try{o=JSON.parse(text)}catch(e){return "JSONとして読み取れませんでした。"}
+  if(!o||typeof o!=="object"||o.app!=="web-lang-guide")return "このガイドのバックアップではないようです。";
+  const fav=(o.fav&&typeof o.fav==="object")?o.fav:{},memo=(o.memo&&typeof o.memo==="object")?o.memo:{};
+  const custom=(Array.isArray(o.custom)?o.custom:[]).filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&x.rows&&typeof x.rows==="object");
+  if(mode==="replace"){store={fav:{...fav},memo:{...memo},custom:custom.map(x=>({...x,cat:x.cat||"構文"}))}}
+  else{
+    Object.assign(store.fav,fav);Object.assign(store.memo,memo);
+    custom.forEach(x=>{const i=store.custom.findIndex(y=>y.id===x.id);const n={...x,cat:x.cat||"構文"};if(i>=0)store.custom[i]=n;else store.custom.push(n)});
+  }
+  persist();draw();const c=counts();
+  return `読み込みました（お気に入り ${c.f}件 ／ メモ ${c.m}件 ／ 自作 ${c.c}件）`;
+}
+function openData(){
+  const c=counts();
+  openModal(`<h3>保存・読み込み</h3>
+<p class="ms">お気に入り ${c.f}件 ／ メモ ${c.m}件 ／ 自作項目 ${c.c}件</p>
+<p class="ms ${canStore?"":"warnc"}">${canStore?"この端末のブラウザに自動保存されています。":"この環境では自動保存できません。下の方法で保存してください。"}</p>
+<div class="lab2">バックアップを保存</div>
+<div class="mrow"><button type="button" class="mini pri" id="d_file">ファイルに保存（.json）</button><button type="button" class="mini" id="d_copy">JSONをコピー</button></div>
+<div class="lab2">読み込み</div>
+<input type="file" id="d_in" accept=".json,application/json">
+<textarea id="d_txt" rows="4" placeholder="JSONを貼り付けて読み込むこともできます" spellcheck="false"></textarea>
+<div class="mrow"><button type="button" class="mini" id="d_merge">今のデータに統合して読み込む</button><button type="button" class="mini" id="d_replace">置き換えて読み込む</button></div>
+<div class="merr" id="d_msg"></div>
+<div class="mfoot"><button type="button" class="mini danger" id="d_clear">すべて削除</button><button type="button" class="mini pri" id="d_close">閉じる</button></div>`);
+  const msg=(t,ok)=>{$("d_msg").textContent=t;$("d_msg").className="merr"+(ok?" ok":"")};
+  $("d_close").onclick=closeModal;
+  $("d_file").onclick=()=>{
+    try{
+      const blob=new Blob([JSON.stringify(exportObj(),null,2)],{type:"application/json"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="web-lang-guide-backup-"+new Date().toISOString().slice(0,10)+".json";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      msg("保存を開始しました。保存できない環境では「JSONをコピー」をお使いください。",true);
+    }catch(e){msg("ファイル保存に失敗しました。「JSONをコピー」をお使いください。")}
+  };
+  $("d_copy").onclick=()=>{
+    const t=JSON.stringify(exportObj(),null,2);
+    const fb=()=>{$("d_txt").value=t;$("d_txt").focus();$("d_txt").select();msg("自動コピーできなかったため、下の欄にJSONを表示しました。全選択してコピーし、メモアプリ等に貼り付けて保存してください。")};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>msg("コピーしました。メモアプリ等に貼り付けて保存できます。",true),fb);else fb();
+  };
+  $("d_in").onchange=e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>{$("d_txt").value=String(r.result);msg("ファイルを読み取りました。読み込み方法のボタンを押してください。",true)};r.readAsText(f);
+  };
+  const go=mode=>{const t=$("d_txt").value.trim();if(!t){msg("読み込むJSONがありません。");return}
+    const res=applyImport(t,mode);msg(res,res.startsWith("読み込みました"))};
+  $("d_merge").onclick=()=>go("merge");
+  $("d_replace").onclick=()=>{if(confirm("今のお気に入り・メモ・自作項目を、読み込む内容で置き換えます。よろしいですか？"))go("replace")};
+  $("d_clear").onclick=()=>{if(confirm("お気に入り・メモ・自作項目をすべて削除します。元に戻せません。よろしいですか？")){store={fav:{},memo:{},custom:[]};persist();draw();msg("すべて削除しました。",true)}};
+}
+$("addb").onclick=()=>openForm();
+// ---------- info（使用方法・免責事項・クレジット） ----------
+function openInfo(){
+  openModal(`<h3>ⓘ 使用方法と免責事項</h3>
+<h4>使用方法</h4>
+<ul>
+<li><b>検索</b>：上部の検索欄に言葉を入力します。入力した言葉がそのまま含まれる項目が上に並び、「完全一致」の印が付きます。「類義語も検索」にチェックがあると、「スペース」で「空白」を探すなど、言い換え語も一緒に探します（ひらがな・カタカナ、全角・半角の違いは区別しません）。×で入力を消せます。</li>
+<li><b>記号で探す</b>：「絞り込み」を開くと、<code>??</code> や <code>&lt;&gt;</code> などの記号ボタンがあります。タップするとその記号で検索します。</li>
+<li><b>絞り込み</b>：「絞り込み」から、言語（まとめて選ぶボタンもあります）、カテゴリ、マイデータ（★・メモあり・自作）で表示を絞れます。「絞り込みをリセット」で元に戻ります。</li>
+<li><b>見方</b>：言語名の横の <b>◇</b> は「一般的な仕様」の印です。広く知られた書き方ですが、今回は公式資料で個別には確認していません（◇のない説明は、公式資料などで確認した内容です）。バージョンや環境で違いが出ることもあるので、重要な場面では公式資料もご確認ください。各項目の下のコードは、動作の違いが分かる短い例です。</li>
+<li><b>★ お気に入り</b>：各項目の右上の ☆ をタップします。</li>
+<li><b>📝 メモ</b>：各項目の「メモ」をタップして書きます。自動で保存され、検索の対象にもなります。</li>
+<li><b>＋ 項目の追加</b>：右上の「＋」から、自分の項目を作れます。自作の項目は編集・削除ができます。</li>
+<li><b>💾 保存・読み込み</b>：お気に入り・メモ・自作項目はブラウザに自動保存されますが、ブラウザのデータを消すと失われます。「ファイルに保存（.json）」か「JSONをコピー」で定期的にバックアップし、機種変更などの際は「読み込み」で引き継いでください。</li>
+<li><b>オフライン</b>：このファイル1つで動作します。端末に保存しておけば、通信なしで使えます（スマホでは、ファイルを保存してからブラウザで開いてください）。</li>
+</ul>
+<h4>免責事項</h4>
+<ul>
+<li>本ガイドは、プログラミング言語の書き方を比較するための学習・参考用の資料です。内容の正確性、完全性、最新性、特定の目的への適合性を保証するものではありません。</li>
+<li>内容は作成時点（2026-11-28）の一般的な仕様や公式資料の確認に基づいています。言語やライブラリ、製品（MySQL・PostgreSQLなど）のバージョンや設定、実行環境によって、挙動が異なる場合があります。</li>
+<li>◇の付いた説明は一般的な仕様で、公式資料では個別に確認していません。バージョンや環境による違いもあり得るため、業務や本番環境など重要な場面では、必ず各言語・製品の公式ドキュメントでご確認ください。</li>
+<li>コード例は、動作の違いを示すための最小限の例です。そのまま実行できるとは限りません。実際に使う際は、ご自身の環境で動作と安全性を確認してください。</li>
+<li>本ガイドの利用や、利用できなかったこと、保存データ（お気に入り・メモ・自作項目）の消失などによって生じたいかなる損害についても、作成者・監修者は責任を負いません。</li>
+<li>記載されている言語名・製品名・サービス名は、各権利者の商標または登録商標です。</li>
+</ul>
+<div class="credit">監修:LUCAS&amp;LAWS  作成:K4S4G1</div>
+<div class="mfoot"><span></span><button type="button" class="mini pri" id="i_close">閉じる</button></div>`);
+  $("i_close").onclick=closeModal;
+}
+$("infob").onclick=openInfo;
+
+$("datab").onclick=openData;
+if(!canStore)$("warn").hidden=false;
+
+// ---------- カード内の操作（お気に入り・メモ・編集・削除） ----------
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const card=b.closest("[data-id]");if(!card)return;
+  const id=card.dataset.id,act=b.dataset.act;
+  if(act==="fav"){
+    if(store.fav[id])delete store.fav[id];else store.fav[id]=true;
+    persist();
+    if(st.my.has("fav"))draw();
+    else{const on=!!store.fav[id];b.classList.toggle("on",on);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",String(on))}
+  }else if(act==="memo"){
+    const w=card.querySelector(".memo");w.hidden=!w.hidden;
+    if(w.hidden)st.openMemo.delete(id);else{st.openMemo.add(id);w.querySelector("textarea").focus()}
+  }else if(act==="edit")openForm(id);
+  else if(act==="del"){
+    const it=store.custom.find(x=>x.id===id);
+    if(it&&confirm("「"+it.title+"」を削除します。よろしいですか？")){store.custom=store.custom.filter(x=>x.id!==id);delete store.memo[id];delete store.fav[id];persist();draw()}
+  }
+});
+$("list").addEventListener("input",e=>{
+  const t=e.target;if(!t.classList.contains("mt"))return;
+  const card=t.closest("[data-id]"),id=card.dataset.id;
+  if(t.value.trim())store.memo[id]=t.value;else delete store.memo[id];
+  const lb=card.querySelector('[data-act="memo"]');if(lb)lb.textContent="📝 メモ"+(store.memo[id]?" ●":"");
+  clearTimeout(memoTimer);memoTimer=setTimeout(persist,250);
+});
+window.addEventListener("pagehide",()=>{clearTimeout(memoTimer);persist()});
+
+// ---------- 類義語検索 ----------
+// 同じ行の言葉はお互いに言い換えとして扱います（部分的に同じ言葉が複数の行にあれば、その行をすべて使います）
+const SYN=[
+["空白","スペース","半角スペース","全角スペース","ホワイトスペース","whitespace","タブ","空き"],
+["改行","行末","改行コード","ラインブレイク","newline","linebreak"],
+["大文字小文字","大文字・小文字","大小文字","大文字","小文字","ケースセンシティブ","case-sensitive"],
+["コメント","注釈","注記","コメントアウト","説明文","comment"],
+["引用符","クォート","クオート","クォーテーション","ダブルクォート","シングルクォート","ダブルクォーテーション","シングルクォーテーション","二重引用符","単引用符","バッククォート","quote"],
+["文字列","ストリング","テキスト","string"],
+["連結","結合","つなげる","くっつける","結合演算子","concat"],
+["ループ","繰り返し","反復","イテレーション","for文","while文","loop","foreach","each"],
+["条件分岐","if文","分岐","場合分け","条件","elif","elsif","elseif"],
+["switch","match","複数分岐","多分岐","switch文","case文","分岐"],
+["例外","例外処理","エラー処理","エラーハンドリング","exception","try","catch","rescue","except","throw","raise"],
+["エラー","error","err","失敗","例外"],
+["配列","リスト","一覧","array","list"],
+["連想配列","辞書","ハッシュ","マップ","キーバリュー","オブジェクト","dict","dictionary","hash","map"],
+["関数","メソッド","ファンクション","サブルーチン","function","func","def"],
+["アロー関数","ラムダ","無名関数","匿名関数","クロージャ","lambda"],
+["クラス","インスタンス","オブジェクト","コンストラクタ","class","constructor","this","self","new"],
+["変数","ヴァリアブル","宣言","variable","let","const","var"],
+["型","タイプ","データ型","type"],
+["型変換","型キャスト","キャスト","変換","コンバート","数値変換","文字列変換","cast"],
+["型注釈","型ヒント","型宣言","アノテーション","タイプヒント","型指定","型付け"],
+["比較","等価","一致","等しい","イコール","同値","厳密等価","equal"],
+["不等号","等しくない","ノットイコール","不一致","不等","not equal"],
+["大小比較","以上","以下","大なり","小なり","より大きい","より小さい","未満","宇宙船演算子","spaceship"],
+["null","ヌル","nil","none","空値","値なし","未定義","undefined"],
+["真偽値","論理値","ブール","ブール値","真偽","boolean","bool"],
+["論理演算子","論理演算","かつ","または","否定","論理積","論理和","論理否定"],
+["三項演算子","三項","条件演算子","条件式","ternary"],
+["代入","増減","インクリメント","デクリメント","加算代入","assignment","increment","decrement"],
+["余り","剰余","モジュロ","割り算の余り","mod","modulo"],
+["ビット演算","ビット","ビットシフト","シフト演算","bit","bitwise"],
+["パターン一致","正規表現","正規","パターン","パターンマッチ","マッチング","regex","regexp"],
+["部分一致","あいまい検索","曖昧検索","ワイルドカード","like"],
+["非同期","同期","並行","並列","スレッド","コルーチン","ゴルーチン","async","await","goroutine"],
+["読み込み","読込","インポート","取り込み","import","include","require"],
+["出力","標準出力","プリント","ログ","print","echo","println","puts","console.log"],
+["ファイル","読み書き","ファイル操作","ファイル入出力","open","fopen"],
+["日付","日時","時刻","現在時刻","現在日時","タイムスタンプ","datetime","date","time","now","timestamp"],
+["長さ","文字数","文字列長","サイズ","バイト数","要素数","length","len","strlen","size"],
+["切り出し","部分文字列","スライス","切り取り","抜き出し","サブストリング","substring","substr","slice"],
+["括弧","カッコ","かっこ","丸括弧","波括弧","角括弧","中括弧","ブラケット","ブレース","パーレン","brace","bracket","parenthesis"],
+["ブロック","ブロック構文","波括弧"],
+["エスケープ","バックスラッシュ","円記号","特殊文字","制御文字","エスケープシーケンス","文字参照","escape"],
+["数値","数字","ナンバー","整数","小数","浮動小数","integer","float","number"],
+["16進","十六進","16進数","2進","8進","進数","バイナリ","hex","0x"],
+["桁区切り","アンダースコア","数値区切り","区切り文字"],
+["文末","セミコロン","終端","文の終わり"],
+["インデント","字下げ","段下げ","indent","tab","タブ","taberror"],
+["慣例","命名規則","ネーミング","命名","キャメルケース","スネークケース","ケバブケース","パスカルケース","camelcase","snake_case","kebab-case","pascalcase"],
+["範囲","展開","スプレッド","レンジ","range","spread"],
+["複数行","行継続","行をまたぐ","折り返し","ヒアドキュメント","テキストブロック","三連引用符","長い文字列","heredoc"],
+["埋め込み","補間","展開","インターポレーション","文字列補間","テンプレート","テンプレートリテラル","フォーマット","変数展開","f文字列","format","sprintf","interpolation"],
+["デフォルト値","初期値","既定値","デフォルト","フォールバック","null合体","安全呼び出し","オプショナルチェーン","nullish","coalesce","optional chaining"],
+["所属","型判定","型チェック","含まれる","含む","存在確認","キーの存在","typeof","instanceof","contains","includes"],
+["追加","要素追加","末尾","push","append","add"],
+["メンバー参照","アロー","ドット演算子","アクセス演算子","プロパティ参照","スコープ解決","ダブルコロン","矢印"],
+["置換", "置き換え", "置き換える", "replace", "replaceall", "str_replace", "sub", "gsub"],
+["分割", "分ける", "split", "explode", "区切って分ける"],
+["前後の空白", "空白除去", "トリム", "trim", "strip", "strip", "余分な空白"],
+["大文字化", "小文字化", "大文字小文字変換", "upper", "lower", "uppercase", "lowercase", "toupper", "tolower"],
+["始まる", "先頭一致", "前方一致", "プレフィックス", "終わる", "末尾一致", "後方一致", "startswith", "endswith", "startswith", "hasprefix"],
+["map", "filter", "絞り込み", "フィルタ", "内包表記", "リスト内包表記", "高階関数", "reduce", "畳み込み"],
+["並べ替え", "ソート", "昇順", "降順", "sort", "sorted", "order by", "asc", "desc"],
+["json", "ジェイソン", "シリアライズ", "デシリアライズ", "パース", "parse", "stringify", "encode", "decode"],
+["スコープ", "有効範囲", "定数", "constant", "const", "final", "再代入", "グローバル変数", "ローカル変数"],
+["引数", "パラメータ", "仮引数", "可変長引数", "デフォルト引数", "キーワード引数", "args", "可変長"],
+["継承", "extends", "super", "親クラス", "サブクラス", "スーパークラス", "インターフェース", "implements", "オーバーライド"],
+["enum", "列挙", "列挙型", "イーナム"],
+["丸め", "四捨五入", "切り捨て", "切り上げ", "round", "floor", "ceil", "乱数", "random", "ランダム", "小数点", "誤差"],
+["入口", "エントリーポイント", "メイン", "main", "コマンドライン引数", "argv", "環境変数", "env", "起動"],
+["セレクタ", "selector", "クラスセレクタ", "idセレクタ", "擬似クラス", "擬似要素", "hover", "子孫セレクタ"],
+["単位", "px", "rem", "em", "vh", "vw", "パーセント", "色", "カラー", "rgb", "hsl", "16進カラー"],
+["ショートハンド", "margin", "padding", "マージン", "パディング", "余白", "一括指定", "省略記法"],
+["優先順位", "詳細度", "specificity", "important", "上書き", "カスケード"],
+["メディアクエリ", "media", "レスポンシブ", "ブレークポイント", "画面幅", "media query"],
+["基本構造", "doctype", "文書型", "ひな形", "雛形", "骨組み"],
+["属性", "attribute", "真偽属性", "boolean属性", "data属性", "data-", "タグ", "リンク", "アンカー", "画像", "img", "フォーム", "form"],
+["select", "取得", "クエリ", "query", "distinct", "where", "絞り込み"],
+["insert", "update", "delete", "更新", "削除", "crud", "挿入", "追加"],
+["join", "結合", "内部結合", "外部結合", "inner join", "left join", "テーブル結合"],
+["group by", "グループ化", "集計", "集約", "count", "sum", "avg", "having", "limit", "件数制限", "offset"],
+["querySelector", "要素の取得", "要素取得", "getelementbyid", "セレクタで取得", "dom", "dom操作"],
+["イベント", "addeventlistener", "クリック", "click", "イベントリスナー", "イベントハンドラ", "onclick", "イベント登録"],
+["fetch", "api", "api呼び出し", "http通信", "通信", "リクエスト", "ajax", "非同期通信"],
+["localstorage", "ローカルストレージ", "ブラウザ保存", "sessionstorage", "永続化"],
+["flex", "フレックス", "フレックスボックス", "flexbox", "横並び", "中央寄せ", "センタリング"],
+["grid", "グリッド", "段組み", "カラムレイアウト", "格子"],
+["position", "ポジション", "absolute", "relative", "fixed", "sticky", "絶対配置", "相対配置", "固定表示", "display", "表示形式", "非表示"],
+["フォーム", "form", "入力欄", "入力フォーム", "ラベル", "label", "ボタン", "button", "送信"],
+["table", "テーブル", "表組み", "セル", "colspan", "rowspan"],
+["セマンティック", "semantic", "見出し", "ヘッダー", "フッター", "ナビゲーション", "区画", "リスト"],
+["正規表現の書き方", "正規表現記法", "メタ文字", "メタキャラクタ", "量指定子", "文字クラス", "正規表現"],
+["グループ", "キャプチャ", "キャプチャグループ", "名前付き", "先読み", "後読み", "後方参照", "lookahead", "lookbehind", "backreference"],
+["textcontent", "innerhtml", "classlist", "内容の変更", "クラスの変更", "テキスト変更", "dom更新"],
+["createelement", "要素の作成", "要素の追加", "appendchild", "動的に追加", "dom生成"],
+["ユニオン型", "union", "型の絞り込み", "narrowing", "リテラル型", "型ガード", "判別共用体"],
+["省略可能", "オプショナル", "optional", "readonly", "読み取り専用"],
+["ジェネリクス", "generics", "ジェネリック", "型パラメータ", "型引数"],
+["型アサーション", "any", "unknown", "アンノウン"],
+["タプル", "tuple", "ユーティリティ型", "partial", "pick", "omit"],
+["ログ出力", "ログ", "ログレベル", "ロギング", "logging", "logger", "log", "デバッグ出力", "debug"],
+["アサーション", "assert", "assertion", "表明", "検証"],
+["単体テスト", "テスト", "ユニットテスト", "テストコード", "unittest", "jest", "pytest", "junit", "phpunit", "rspec"],
+["yaml", "ヤムル", "yml", "設定ファイル"],
+["アンカー", "エイリアス", "anchor", "alias", "マージキー", "複数ドキュメント"],
+["markdown", "マークダウン", "readme", "記法"],
+["シェル", "shell", "bash", "シェルスクリプト", "スクリプト", "zsh", "コマンドライン"],
+["パイプ", "リダイレクト", "pipe", "redirect", "標準出力", "標準エラー", "stderr", "stdout", "コマンド置換"],
+["終了コード", "exit", "exit status", "ステータスコード", "終了ステータス"],
+[".env", "dotenv", "環境変数ファイル", "環境設定ファイル"]
+];
+// 検索用の正規化：全角→半角(NFKC)・大文字→小文字・カタカナ→ひらがな（「スペース」と「すぺーす」を同じに扱う）
+const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const SYNN=SYN.map(g=>g.map(norm));
+const DISP={};SYN.forEach(g=>g.forEach(t=>{const n=norm(t);if(!(n in DISP))DISP[n]=t}));
+const isAscii=a=>/^[\x00-\x7f]+$/.test(a);
+function expand(w){
+  // 入力語そのものが載っているグループがあればそれだけを使い、なければ前方一致のグループを使う
+  const ex=[],pf=[];
+  SYNN.forEach(g=>{
+    if(g.includes(w))ex.push(g);
+    else if(g.some(t=>t.startsWith(w)&&(isAscii(w)?w.length>=3:w.length>=2)))pf.push(g);
+  });
+  const out=new Set(),heads=new Set();
+  (ex.length?ex:pf).forEach(g=>{heads.add(g[0]);g.forEach(t=>{if(t!==w)out.add(t)})});
+  const r=[...out];r.heads=heads;return r;
+}
+// 類義語の一致：英数字だけの語は単語として一致（"for" が "format" に当たらないように）
+const hitSyn=(hay,a)=>isAscii(a)?exactIn(hay,a):hay.includes(a);
+function chips(id,items,onClick,isOn){
+  const el=document.getElementById(id);el.innerHTML="";
+  items.forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(isOn(k)?" on":"");b.textContent=t;b.onclick=()=>{onClick(k);draw()};el.appendChild(b)});
+}
+const isW=c=>/[a-z0-9_]/.test(c),isS=c=>"=<>!?&|+-*/%.:~^".includes(c);
+const kind=c=>isW(c)?isW:(isS(c)?isS:null);
+// 検索語が「別の語・記号の一部」ではなく、そのままの形で含まれるか（例: "==" は "===" の一部とは見なさない）
+function exactIn(t,w){const a=kind(w[0]),b=kind(w[w.length-1]);let i=-1;
+  while((i=t.indexOf(w,i+1))>=0){const p=t[i-1],n=t[i+w.length];
+    if((!a||p===undefined||!a(p))&&(!b||n===undefined||!b(n)))return true}
+  return false}
+function sync(){document.getElementById("qc").hidden=!document.getElementById("q").value}
+const panelEl=document.getElementById("panel"),ftEl=document.getElementById("ft");
+function setOpen(o){panelEl.hidden=!o;ftEl.setAttribute("aria-expanded",String(o));document.getElementById("car").textContent=o?"▴":"▾"}
+function summary(){
+  const parts=[];
+  if(st.langs.size<L.length)parts.push("言語 "+(st.langs.size===0?"未選択":st.langs.size<=4?L.filter(x=>st.langs.has(x[0])).map(x=>x[1]).join("・"):st.langs.size+"/"+L.length));
+  if(st.cat!=="すべて")parts.push("カテゴリ "+st.cat);
+  if(st.my.size)parts.push(MYF.filter(x=>st.my.has(x[0])).map(x=>x[1]).join("・"));
+  const fb=document.getElementById("fb"),ac=document.getElementById("active");
+  fb.hidden=!parts.length;fb.textContent=parts.length;ftEl.classList.toggle("act",parts.length>0);
+  ac.hidden=!parts.length;ac.textContent="絞り込み中：　"+parts.join("　／　");
+}
+ftEl.onclick=()=>setOpen(panelEl.hidden);
+document.getElementById("close").onclick=()=>setOpen(false);
+document.getElementById("reset").onclick=()=>{st.langs=new Set(L.map(x=>x[0]));st.cat="すべて";st.my=new Set();draw()};
+document.querySelectorAll(".presets .mini").forEach(b=>b.onclick=()=>{
+  if(b.dataset.p==="all"){st.langs=st.langs.size===L.length?new Set():new Set(L.map(x=>x[0]));draw();return}
+  const P={front:["H","C","J","O"],server:["P","Y","R","V","G","S"],config:["O","L","M","B"]}[b.dataset.p];
+  st.langs=new Set(P);draw()});
+function draw(){
+  chips("langs",L,k=>{st.langs.has(k)?st.langs.delete(k):st.langs.add(k)},k=>st.langs.has(k));
+  const allB=document.querySelector('.presets [data-p="all"]');if(allB)allB.textContent=st.langs.size===L.length?"すべて解除":"すべて選択";
+  const cl=catList();if(!cl.includes(st.cat))st.cat="すべて";
+  chips("cats",cl.map(c=>[c,c]),k=>{st.cat=k},k=>st.cat===k);
+  chips("my",MYF,k=>{st.my.has(k)?st.my.delete(k):st.my.add(k)},k=>st.my.has(k));
+  summary();
+  const q=norm(st.q.trim());
+  const toks=q?q.split(/\s+/):[];
+  const rawToks=st.q.trim().split(/\s+/);
+  const exps=toks.map(w=>st.syn?expand(w):[]);
+  const out=[];
+  allItems().forEach((it,idx)=>{
+    const {cat,title,u,m,id,custom}=it;
+    if(st.cat!=="すべて"&&cat!==st.cat)return;
+    const memo=store.memo[id]||"",isFav=!!store.fav[id];
+    if(st.my.has("fav")&&!isFav)return;
+    if(st.my.has("memo")&&!memo.trim())return;
+    if(st.my.has("custom")&&!custom)return;
+    const rows=L.filter(([k])=>st.langs.has(k)&&m[k]);
+    if(!rows.length)return;
+    const tl=norm(title),rt=rows.map(([k,n])=>norm(n+" "+m[k]));
+    const hay=tl+" "+rt.join(" ")+" "+norm(memo);
+    let score=0,exact=toks.length>0,viaSyn=false,titleHit=false;
+    for(let i=0;i<toks.length;i++){
+      const w=toks[i];
+      if(hay.includes(w)){
+        const te=exactIn(tl,w),be=te||exactIn(hay,w);
+        const rowHits=rt.filter(t=>exactIn(t,w)).length;
+        // 入力語そのものが載っている項目は、言い換え語だけで当たった項目より上にする（+5）。
+        // さらに見出しに言い換えグループの代表語がある場合は、言い換えで当たった項目と同じだけ加点する（+12）。
+        let sb=5;
+        for(const a of exps[i]){if(a.length>=2&&exps[i].heads.has(a)&&hitSyn(tl,a)){sb+=12;titleHit=true;break}}
+        score+=(te?20:(tl.includes(w)?10:0))+rowHits+sb;
+        if(!be)exact=false;
+        if(tl.includes(w))titleHit=true;
+      }else{
+        // 言い換え語に当たった数が多い項目ほど上位に（見出しの代表語は1回だけ強く加点）
+        let sum=0,matched=false,strongDone=false;
+        for(const a of exps[i]){
+          if(!hitSyn(hay,a))continue;
+          matched=true;
+          const inT=hitSyn(tl,a),strong=inT&&a.length>=2&&exps[i].heads.has(a);
+          if(strong){if(!strongDone){sum+=12;strongDone=true}titleHit=true}else if(inT)sum+=3;
+          sum+=rt.filter(t=>hitSyn(t,a)).length*0.5;
+        }
+        if(!matched)return;
+        score+=sum;viaSyn=true;exact=false;
+      }
+    }
+    const openM=!!memo||st.openMemo.has(id);
+    const html=`<section class="card" data-id="${attr(id)}"><h2><span class="tt">${esc(title)}${custom?'<span class="tag mine">自作</span>':""}</span><span class="hr">${exact?'<span class="tag v">完全一致</span>':""}${viaSyn?'<span class="tag syn">類義語</span>':""}<button type="button" class="star${isFav?" on":""}" data-act="fav" aria-label="お気に入り" aria-pressed="${isFav}">${isFav?"★":"☆"}</button></span></h2>`+
+      rows.map(([k,n])=>{const [t,c]=m[k].split("¦");
+        return `<div class="row"><b>${n}${u.includes(k)?'<i title="一般的な仕様（広く知られた書き方。公式資料では個別に確認していません）">◇</i>':""}</b><div>${fmt(t)}${c?`<pre class="ex">${esc(c)}</pre>`:""}</div></div>`}).join("")+
+      `<div class="cfoot"><button type="button" class="lnk" data-act="memo">📝 メモ${memo?" ●":""}</button>${custom?'<button type="button" class="lnk" data-act="edit">✎ 編集</button><button type="button" class="lnk" data-act="del">🗑 削除</button>':""}</div>`+
+      `<div class="memo"${openM?"":" hidden"}><textarea class="mt" rows="3" placeholder="メモを書く（自動で保存されます）">${esc(memo)}</textarea></div></section>`;
+    out.push({score:score+(titleHit?150:0)+(exact?100:0),idx,html});
+  });
+  if(q)out.sort((a,b)=>b.score-a.score||a.idx-b.idx);
+  document.getElementById("list").innerHTML=out.map(o=>o.html).join("")||(st.langs.size===0?'<div class="empty">言語が1つも選ばれていません。「絞り込み」を開いて、言語を選んでください。</div>':'<div class="empty">該当する項目がありません</div>');
+  document.getElementById("cnt").textContent=out.length+" 件";
+  const hint=document.getElementById("synhint"),parts=[];
+  toks.forEach((w,i)=>{if(exps[i].length){const e=exps[i].slice(0,6).map(t=>DISP[t]||t);parts.push("「"+(rawToks[i]||w)+"」→ "+e.join("・")+(exps[i].length>6?" ほか"+(exps[i].length-6)+"語":""))}});
+  hint.hidden=!parts.length;hint.textContent=parts.length?"類義語も検索しています：　"+parts.join("　／　"):"";
+}
+document.getElementById("syn").onchange=e=>{st.syn=e.target.checked;draw()};
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;sync();draw()});
+document.getElementById("qc").onclick=()=>{const q=document.getElementById("q");q.value="";st.q="";sync();draw();q.focus()};
+const SYMS=["==","===","!=","<>","<=>","??","?.","?:","||=","++","%","...","&&","LIKE","IN (","=~"];
+(function(){const el=document.getElementById("syms");SYMS.forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.style.fontFamily="ui-monospace,Menlo,Consolas,monospace";
+ b.onclick=()=>{const q=document.getElementById("q");q.value=(q.value===t?"":t);st.q=q.value;sync();setOpen(false);draw()};el.appendChild(b)})})();
+draw();
+</script>
+</body>
+</html>
