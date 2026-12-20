@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "アプリ正式名称",
-  "short_name": "アプリ短縮名",
-  "description": "アプリの説明文",
+  "name": "webLangSyntaxGuide",
+  "short_name": "web言語書き方ガイド",
+  "description": "HTML / CSS / JavaScript(TypeScript) / JSON / PHP / SQL / Python / Ruby / Java / Go / YAML / Markdown / Shellの書き方ガイド",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
