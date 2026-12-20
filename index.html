@@ -92,6 +92,15 @@ code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px/1.4 ui
 .note li{margin:2px 0}
 .empty{text-align:center;color:var(--sub);padding:30px 0}
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f4bd8">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iPhone / iPad向け -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="アプリ短縮名">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 <header>
@@ -1024,6 +1033,15 @@ const SYMS=["==","===","!=","<>","<=>","??","?.","?:","||=","++","%","...","&&",
 (function(){const el=document.getElementById("syms");SYMS.forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.style.fontFamily="ui-monospace,Menlo,Consolas,monospace";
  b.onclick=()=>{const q=document.getElementById("q");q.value=(q.value===t?"":t);st.q=q.value;sync();setOpen(false);draw()};el.appendChild(b)})})();
 draw();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .catch(error => console.error("PWA登録失敗:", error));
+  });
+}
 </script>
 </body>
 </html>
