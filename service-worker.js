@@ -1,5 +1,5 @@
 // アプリごとに固有の名前にする
-const CACHE_PREFIX = "my-web-app";
+const CACHE_PREFIX = "webLangSyntaxGuide";
 
 // アプリ更新時に v1 → v2 → v3 と変更
 const CACHE_VERSION = "v1";
